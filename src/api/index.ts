@@ -22,7 +22,8 @@ export async function loadAll(): Promise<AppData> {
 export async function manualCheckIn(bookingId: string): Promise<string | null> {
   const booking = await bookingsApi.get(bookingId);
   const trip = await tripsApi.get(booking.tripId);
-  if (booking.status !== 'confirmed' || trip.status === 'cancelled') return `เช็กอิน ${booking.id} ไม่ได้`;
+  if (booking.status === 'checked-in') return `${booking.id} เช็กอินไปแล้ว`;
+  if (booking.status === 'cancelled' || trip.status === 'cancelled') return `${booking.id} ถูกยกเลิกแล้ว เช็กอินไม่ได้`;
   await bookingsApi.update(booking.id, { status: 'checked-in' });
   return null;
 }

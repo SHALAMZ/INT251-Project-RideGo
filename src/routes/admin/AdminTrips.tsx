@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useActionData, useLoaderData, useSubmit, type ActionFunctionArgs } from 'react-router';
+import { Link, useLoaderData, type ActionFunctionArgs } from 'react-router';
 import { CircleCheck, Pencil, Plus, Trash2, UserCheck } from 'lucide-react';
 import { loadAll, manualCheckIn, tripsApi } from '../../api';
 import Button, { buttonClass } from '../../components/Button';
@@ -8,10 +8,11 @@ import ConfirmButton from '../../components/ConfirmButton';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import EmptyState from '../../components/EmptyState';
 import StatusBadge from '../../components/StatusBadge';
-import Toast from '../../components/Toast';
 import VehicleBadge from '../../components/VehicleBadge';
 import { formatDate, formatSeats, formatTHB, formatTime } from '../../utils/format';
-import type { Booking, Notice, TripView } from '../../types';
+import type { Booking, TripView } from '../../types';
+import { failure, SERVER_ERROR, success } from '../../utils/notice';
+import { useActionFetcher } from '../../utils/useActionFetcher';
 import { routeName, toTripView } from '../../utils/trips';
 
 export async function adminTripsLoader() {
@@ -23,33 +24,33 @@ export async function adminTripsLoader() {
 }
 
 // One action handles every button; "intent" tells which one was clicked
-export async function adminTripsAction({ request }: ActionFunctionArgs): Promise<Notice> {
+export async function adminTripsAction({ request }: ActionFunctionArgs) {
   const form = await request.formData();
   const id = String(form.get('id'));
   const intent = form.get('intent');
-  if (intent === 'delete') {
-    await tripsApi.remove(id);
-    return { ok: true, message: 'ลบเที่ยวรถเรียบร้อยแล้ว' };
+  try {
+    if (intent === 'delete') {
+      await tripsApi.remove(id);
+      return success('ลบเที่ยวรถเรียบร้อยแล้ว');
+    }
+    if (intent === 'complete') {
+      await tripsApi.update(id, { status: 'completed' });
+      return success('บันทึกจบเที่ยวเรียบร้อยแล้ว');
+    }
+    const error = await manualCheckIn(id); // intent "check-in": id is a booking id here
+    return error ? failure(error) : success('เช็กอินผู้โดยสารเรียบร้อยแล้ว');
+  } catch {
+    return failure(SERVER_ERROR);
   }
-  if (intent === 'complete') {
-    await tripsApi.update(id, { status: 'completed' });
-    return { ok: true, message: 'บันทึกจบเที่ยวเรียบร้อยแล้ว' };
-  }
-  const error = await manualCheckIn(id); // intent "check-in": id is a booking id here
-  return error ? { ok: false, message: error } : { ok: true, message: 'เช็กอินผู้โดยสารเรียบร้อยแล้ว' };
 }
 
 // Shows who checked in before the admin completes a trip. Absent passengers are NOT checked in automatically.
 function CompleteTripDialog({ trip, bookings, onClose }: { trip: TripView; bookings: Booking[]; onClose: () => void }) {
-  const submit = useSubmit();
+  const { send, busy, error } = useActionFetcher(onClose); // the dialog closes only after success
   const checkedIn = bookings.filter((b) => b.status === 'checked-in');
   const missing = bookings.filter((b) => b.status === 'confirmed');
   const count = (list: Booking[]) => list.reduce((sum, b) => sum + b.seatNumbers.length, 0);
 
-  function complete() {
-    onClose();
-    submit({ intent: 'complete', id: trip.id }, { method: 'post' });
-  }
 
   return (
     <ConfirmDialog
@@ -57,8 +58,10 @@ function CompleteTripDialog({ trip, bookings, onClose }: { trip: TripView; booki
       title={`จบเที่ยว ${routeName(trip)}`}
       description={`${formatDate(trip.departureTime)} ${formatTime(trip.departureTime)} น.`}
       confirmLabel="ยืนยันจบเที่ยว"
-      onConfirm={complete}
-      onCancel={onClose}
+      busy={busy}
+      error={error}
+      onConfirm={() => send({ intent: 'complete', id: trip.id })}
+      onCancel={() => !busy && onClose()}
     >
       <div className="grid grid-cols-2 gap-3 text-center">
         <div className="rounded-lg bg-emerald-50 p-3">
@@ -95,12 +98,10 @@ function CompleteTripDialog({ trip, bookings, onClose }: { trip: TripView; booki
 
 export default function AdminTrips() {
   const { trips, bookings } = useLoaderData<typeof adminTripsLoader>();
-  const notice = useActionData<typeof adminTripsAction>();
   const [completingId, setCompletingId] = useState(''); // trip shown in the completion dialog
   const completing = trips.find((t) => t.id === completingId);
   return (
     <div className="flex flex-col gap-5">
-      <Toast notice={notice} />
       {completing && (
         <CompleteTripDialog
           trip={completing}

@@ -1,8 +1,11 @@
 import { useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigation } from 'react-router';
+import { Link, NavLink, Outlet, useFetcher, useLocation, useNavigation } from 'react-router';
 import { Bus, Check, ChevronDown, LayoutDashboard, MapPin, QrCode, Ticket, UserRound } from 'lucide-react';
 import logo from '../../assets/logo.svg';
 import ModeSwitch from '../../components/ModeSwitch';
+import Toast from '../../components/Toast';
+import type { Notice } from '../../types';
+import { ADMIN_FETCHER_KEY } from '../../utils/useActionFetcher';
 import { useDismiss } from '../../utils/useDismiss';
 
 const links = [
@@ -30,6 +33,8 @@ export default function AdminLayout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   useDismiss(menuRef, isMenuOpen, () => setIsMenuOpen(false));
+  // Success message of the last dialog action (errors are shown inside the dialog)
+  const result = useFetcher<Notice>({ key: ADMIN_FETCHER_KEY }).data;
 
   // The page shown on the mobile menu button
   const current = links.find((l) => (l.end ? pathname === l.to : pathname.startsWith(l.to))) ?? links[0];
@@ -88,6 +93,7 @@ export default function AdminLayout() {
         </div>
         {navigation.state !== 'idle' && <div className="h-0.5 animate-pulse bg-blue-600" />}
       </header>
+      <Toast notice={result?.ok ? result : undefined} />
       <main className="w-full px-4 py-6 lg:px-8">
         <Outlet />
       </main>

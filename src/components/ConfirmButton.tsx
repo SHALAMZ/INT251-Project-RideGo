@@ -1,9 +1,11 @@
 import { useState, type ReactNode } from 'react';
-import { useSubmit } from 'react-router';
 import Button, { type Variant } from './Button';
 import ConfirmDialog, { type ConfirmDialogProps } from './ConfirmDialog';
+import { useActionFetcher } from '../utils/useActionFetcher';
 
-interface ConfirmButtonProps extends Omit<ConfirmDialogProps, 'onConfirm' | 'onCancel' | 'children'> {
+type DialogText = Omit<ConfirmDialogProps, 'onConfirm' | 'onCancel' | 'children' | 'busy' | 'error'>;
+
+interface ConfirmButtonProps extends DialogText {
   intent: string; // sent to the route action together with id
   id: string;
   variant?: Variant;
@@ -11,14 +13,16 @@ interface ConfirmButtonProps extends Omit<ConfirmDialogProps, 'onConfirm' | 'onC
   children: ReactNode; // button content
 }
 
-// A small button that asks first, then posts { intent, id } to the current route action
+// A small button that asks first. The request is sent only when the admin confirms,
+// and the dialog stays open (showing any error) until the action succeeds.
 export default function ConfirmButton({ intent, id, variant = 'outline', ariaLabel, children, ...dialog }: ConfirmButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const submit = useSubmit();
+  const { send, busy, error, clearError } = useActionFetcher(() => setIsOpen(false));
 
-  function confirm() {
+  function close() {
+    if (busy) return; // wait for the response
+    clearError();
     setIsOpen(false);
-    submit({ intent, id }, { method: 'post' });
   }
 
   return (
@@ -26,7 +30,9 @@ export default function ConfirmButton({ intent, id, variant = 'outline', ariaLab
       <Button type="button" small variant={variant} aria-label={ariaLabel} title={ariaLabel} onClick={() => setIsOpen(true)}>
         {children}
       </Button>
-      {isOpen && <ConfirmDialog {...dialog} onConfirm={confirm} onCancel={() => setIsOpen(false)} />}
+      {isOpen && (
+        <ConfirmDialog {...dialog} busy={busy} error={error} onConfirm={() => send({ intent, id })} onCancel={close} />
+      )}
     </>
   );
 }
