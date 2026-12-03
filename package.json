@@ -1,0 +1,32 @@
+{
+  "name": "ridego",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "preserver": "node -e \"require('fs').existsSync('db.json')||require('fs').copyFileSync('db.seed.json','db.json')\"",
+    "server": "json-server --watch db.json --port 3001",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "reset-db": "node -e \"require('fs').copyFileSync('db.seed.json','db.json')\""
+  },
+  "dependencies": {
+    "html5-qrcode": "^2.3.8",
+    "lucide-react": "^1.87.0",
+    "qrcode.react": "^4.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "json-server": "^0.17.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

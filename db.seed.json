@@ -1,0 +1,581 @@
+{
+  "locations": [
+    {
+      "id": "loc-1",
+      "province": "กรุงเทพมหานคร",
+      "name": "สถานีขนส่งหมอชิต 2"
+    },
+    {
+      "id": "loc-2",
+      "province": "กรุงเทพมหานคร",
+      "name": "สถานีขนส่งเอกมัย"
+    },
+    {
+      "id": "loc-3",
+      "province": "เชียงใหม่",
+      "name": "สถานีขนส่งอาเขต"
+    },
+    {
+      "id": "loc-4",
+      "province": "ชลบุรี",
+      "name": "สถานีขนส่งพัทยา"
+    },
+    {
+      "id": "loc-5",
+      "province": "ประจวบคีรีขันธ์",
+      "name": "สถานีขนส่งหัวหิน"
+    },
+    {
+      "id": "loc-6",
+      "province": "ขอนแก่น",
+      "name": "สถานีขนส่งขอนแก่น 3"
+    },
+    {
+      "id": "loc-7",
+      "province": "พระนครศรีอยุธยา",
+      "name": "จุดจอดรถตู้อยุธยา"
+    },
+    {
+      "id": "loc-8",
+      "province": "กาญจนบุรี",
+      "name": "สถานีขนส่งกาญจนบุรี"
+    },
+    {
+      "id": "loc-9",
+      "province": "ระยอง",
+      "name": "สถานีขนส่งระยอง"
+    },
+    {
+      "id": "loc-10",
+      "province": "นครราชสีมา",
+      "name": "สถานีขนส่งนครราชสีมา 2"
+    },
+    {
+      "id": "loc-11",
+      "province": "ภูเก็ต",
+      "name": "สถานีขนส่งภูเก็ต 2"
+    },
+    {
+      "id": "loc-12",
+      "province": "เชียงราย",
+      "name": "สถานีขนส่งเชียงราย 2"
+    },
+    {
+      "id": "loc-13",
+      "province": "กรุงเทพมหานคร",
+      "name": "สถานีขนส่งสายใต้ใหม่"
+    }
+  ],
+  "drivers": [
+    {
+      "id": "drv-1",
+      "name": "สมบูรณ์ แซ่ตั้ง",
+      "photo": "https://i.pravatar.cc/150?img=12"
+    },
+    {
+      "id": "drv-2",
+      "name": "วิชัย พงศ์ศักดิ์",
+      "photo": "https://i.pravatar.cc/150?img=13"
+    },
+    {
+      "id": "drv-3",
+      "name": "ศักดา มีสุข",
+      "photo": "https://i.pravatar.cc/150?img=14"
+    },
+    {
+      "id": "drv-4",
+      "name": "ชัยวัฒน์ บุญศรี",
+      "photo": "https://i.pravatar.cc/150?img=15"
+    },
+    {
+      "id": "drv-5",
+      "name": "มาลี ทองคำ",
+      "photo": "https://i.pravatar.cc/150?img=47"
+    },
+    {
+      "id": "drv-6",
+      "name": "ณรงค์ แก้วดี",
+      "photo": "https://i.pravatar.cc/150?img=33"
+    },
+    {
+      "id": "drv-7",
+      "name": "สุรศักดิ์ อินทรัตน์",
+      "photo": "https://i.pravatar.cc/150?img=51"
+    },
+    {
+      "id": "drv-8",
+      "name": "อภิญญา ศรีสวัสดิ์",
+      "photo": "https://i.pravatar.cc/150?img=44"
+    },
+    {
+      "id": "drv-9",
+      "name": "ธีรพงษ์ จันทร์ดี",
+      "photo": "https://i.pravatar.cc/150?img=52"
+    },
+    {
+      "id": "drv-10",
+      "name": "บุญชัย รักดี",
+      "photo": "https://i.pravatar.cc/150?img=59"
+    }
+  ],
+  "trips": [
+    {
+      "id": "trip-1",
+      "originId": "loc-1",
+      "destinationId": "loc-3",
+      "driverId": "drv-1",
+      "vehicleType": "Bus",
+      "departureTime": "2026-11-20T20:00",
+      "arrivalTime": "2026-11-21T06:00",
+      "price": 650,
+      "capacity": 40,
+      "status": "completed"
+    },
+    {
+      "id": "trip-2",
+      "originId": "loc-2",
+      "destinationId": "loc-4",
+      "driverId": "drv-2",
+      "vehicleType": "Van",
+      "departureTime": "2026-11-25T08:00",
+      "arrivalTime": "2026-11-25T10:30",
+      "price": 180,
+      "capacity": 13,
+      "status": "completed"
+    },
+    {
+      "id": "trip-3",
+      "originId": "loc-1",
+      "destinationId": "loc-6",
+      "driverId": "drv-3",
+      "vehicleType": "Bus",
+      "departureTime": "2026-11-28T09:00",
+      "arrivalTime": "2026-11-28T15:30",
+      "price": 420,
+      "capacity": 40,
+      "status": "completed"
+    },
+    {
+      "id": "trip-4",
+      "originId": "loc-2",
+      "destinationId": "loc-9",
+      "driverId": "drv-4",
+      "vehicleType": "Van",
+      "departureTime": "2026-12-01T07:30",
+      "arrivalTime": "2026-12-01T10:30",
+      "price": 220,
+      "capacity": 13,
+      "status": "completed"
+    },
+    {
+      "id": "trip-5",
+      "originId": "loc-1",
+      "destinationId": "loc-7",
+      "driverId": "drv-5",
+      "vehicleType": "Van",
+      "departureTime": "2026-12-08T07:00",
+      "arrivalTime": "2026-12-08T08:30",
+      "price": 90,
+      "capacity": 13,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-6",
+      "originId": "loc-1",
+      "destinationId": "loc-3",
+      "driverId": "drv-1",
+      "vehicleType": "Bus",
+      "departureTime": "2026-12-10T21:00",
+      "arrivalTime": "2026-12-11T07:00",
+      "price": 650,
+      "capacity": 40,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-7",
+      "originId": "loc-2",
+      "destinationId": "loc-4",
+      "driverId": "drv-2",
+      "vehicleType": "Van",
+      "departureTime": "2026-12-10T09:00",
+      "arrivalTime": "2026-12-10T11:30",
+      "price": 180,
+      "capacity": 13,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-8",
+      "originId": "loc-1",
+      "destinationId": "loc-5",
+      "driverId": "drv-6",
+      "vehicleType": "Van",
+      "departureTime": "2026-12-12T13:00",
+      "arrivalTime": "2026-12-12T17:00",
+      "price": 250,
+      "capacity": 13,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-9",
+      "originId": "loc-1",
+      "destinationId": "loc-8",
+      "driverId": "drv-7",
+      "vehicleType": "Bus",
+      "departureTime": "2026-12-12T06:30",
+      "arrivalTime": "2026-12-12T09:30",
+      "price": 160,
+      "capacity": 40,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-10",
+      "originId": "loc-1",
+      "destinationId": "loc-10",
+      "driverId": "drv-8",
+      "vehicleType": "Bus",
+      "departureTime": "2026-12-14T15:00",
+      "arrivalTime": "2026-12-14T19:00",
+      "price": 260,
+      "capacity": 40,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-11",
+      "originId": "loc-3",
+      "destinationId": "loc-12",
+      "driverId": "drv-9",
+      "vehicleType": "Van",
+      "departureTime": "2026-12-15T08:00",
+      "arrivalTime": "2026-12-15T11:30",
+      "price": 210,
+      "capacity": 13,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-12",
+      "originId": "loc-1",
+      "destinationId": "loc-11",
+      "driverId": "drv-10",
+      "vehicleType": "Bus",
+      "departureTime": "2026-12-18T18:00",
+      "arrivalTime": "2026-12-19T08:00",
+      "price": 950,
+      "capacity": 40,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-13",
+      "originId": "loc-2",
+      "destinationId": "loc-9",
+      "driverId": "drv-4",
+      "vehicleType": "Van",
+      "departureTime": "2026-12-20T19:30",
+      "arrivalTime": "2026-12-20T22:30",
+      "price": 220,
+      "capacity": 13,
+      "status": "scheduled"
+    },
+    {
+      "id": "trip-14",
+      "originId": "loc-1",
+      "destinationId": "loc-6",
+      "driverId": "drv-3",
+      "vehicleType": "Bus",
+      "departureTime": "2026-12-22T22:00",
+      "arrivalTime": "2026-12-23T04:30",
+      "price": 420,
+      "capacity": 40,
+      "status": "cancelled"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "BK-1001",
+      "tripId": "trip-1",
+      "passengerName": "สมชาย ใจดี",
+      "phone": "0812345678",
+      "seatNumbers": [
+        1,
+        2
+      ],
+      "totalPrice": 1300,
+      "status": "checked-in",
+      "rating": 5,
+      "review": "ขับนุ่มนวล ปลอดภัย นอนหลับสบายตลอดทาง"
+    },
+    {
+      "id": "BK-1002",
+      "tripId": "trip-1",
+      "passengerName": "ณัฐยา ศรีสุข",
+      "phone": "0898765432",
+      "seatNumbers": [
+        3
+      ],
+      "totalPrice": 650,
+      "status": "checked-in",
+      "rating": 4,
+      "review": "เบาะนั่งสบาย ถึงตรงเวลา"
+    },
+    {
+      "id": "BK-1003",
+      "tripId": "trip-2",
+      "passengerName": "กิตติพงษ์ วงศ์ษา",
+      "phone": "0861112233",
+      "seatNumbers": [
+        1
+      ],
+      "totalPrice": 180,
+      "status": "checked-in",
+      "rating": 5,
+      "review": "คนขับสุภาพและขับระมัดระวังมาก"
+    },
+    {
+      "id": "BK-1004",
+      "tripId": "trip-2",
+      "passengerName": "พิมพ์ชนก บุญมี",
+      "phone": "0957778899",
+      "seatNumbers": [
+        2,
+        3
+      ],
+      "totalPrice": 360,
+      "status": "checked-in",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1005",
+      "tripId": "trip-3",
+      "passengerName": "อนุชา ทองดี",
+      "phone": "0824445566",
+      "seatNumbers": [
+        1
+      ],
+      "totalPrice": 420,
+      "status": "checked-in",
+      "rating": 3,
+      "review": "ออกช้าไปนิด แต่โดยรวมโอเค"
+    },
+    {
+      "id": "BK-1006",
+      "tripId": "trip-4",
+      "passengerName": "วราภรณ์ ชัยโย",
+      "phone": "0839990011",
+      "seatNumbers": [
+        1,
+        2,
+        3
+      ],
+      "totalPrice": 660,
+      "status": "checked-in",
+      "rating": 4,
+      "review": "รถสะอาด แอร์เย็นสบาย"
+    },
+    {
+      "id": "BK-1007",
+      "tripId": "trip-4",
+      "passengerName": "สมชาย ใจดี",
+      "phone": "0812345678",
+      "seatNumbers": [
+        4
+      ],
+      "totalPrice": 220,
+      "status": "checked-in",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1008",
+      "tripId": "trip-5",
+      "passengerName": "สมชาย ใจดี",
+      "phone": "0812345678",
+      "seatNumbers": [
+        1,
+        2
+      ],
+      "totalPrice": 180,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1009",
+      "tripId": "trip-5",
+      "passengerName": "ศิริพร แก้วมณี",
+      "phone": "0812223344",
+      "seatNumbers": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "totalPrice": 360,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1010",
+      "tripId": "trip-6",
+      "passengerName": "ธนวัฒน์ รัตนะ",
+      "phone": "0845556677",
+      "seatNumbers": [
+        1,
+        2
+      ],
+      "totalPrice": 1300,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1011",
+      "tripId": "trip-7",
+      "passengerName": "ณัฐยา ศรีสุข",
+      "phone": "0898765432",
+      "seatNumbers": [
+        1
+      ],
+      "totalPrice": 180,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1012",
+      "tripId": "trip-7",
+      "passengerName": "ประเสริฐ ก้องแก้ว",
+      "phone": "0876543210",
+      "seatNumbers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "totalPrice": 1800,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1013",
+      "tripId": "trip-8",
+      "passengerName": "กนกวรรณ แซ่ลิ้ม",
+      "phone": "0861234567",
+      "seatNumbers": [
+        1,
+        2
+      ],
+      "totalPrice": 500,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1014",
+      "tripId": "trip-9",
+      "passengerName": "สมศักดิ์ พานิช",
+      "phone": "0891112222",
+      "seatNumbers": [
+        1
+      ],
+      "totalPrice": 160,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1015",
+      "tripId": "trip-10",
+      "passengerName": "ชุติมา อินทร์สอน",
+      "phone": "0823334444",
+      "seatNumbers": [
+        1,
+        2,
+        3
+      ],
+      "totalPrice": 780,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1016",
+      "tripId": "trip-12",
+      "passengerName": "สมชาย ใจดี",
+      "phone": "0812345678",
+      "seatNumbers": [
+        1
+      ],
+      "totalPrice": 950,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1017",
+      "tripId": "trip-6",
+      "passengerName": "ปิยะพงษ์ สุขใจ",
+      "phone": "0867778888",
+      "seatNumbers": [
+        3,
+        4
+      ],
+      "totalPrice": 1300,
+      "status": "cancelled",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1018",
+      "tripId": "trip-11",
+      "passengerName": "บริษัท สยามทัวร์",
+      "phone": "0841234567",
+      "seatNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "totalPrice": 1680,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    },
+    {
+      "id": "BK-1019",
+      "tripId": "trip-13",
+      "passengerName": "กลุ่มเพื่อนเที่ยวทะเล",
+      "phone": "0859876543",
+      "seatNumbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "totalPrice": 2860,
+      "status": "confirmed",
+      "rating": null,
+      "review": ""
+    }
+  ]
+}
