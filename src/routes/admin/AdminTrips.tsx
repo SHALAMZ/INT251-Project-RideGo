@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useLoaderData, type ActionFunctionArgs } from 'react-router';
-import { CircleCheck, Pencil, Plus, Trash2, UserCheck } from 'lucide-react';
-import { loadAll, manualCheckIn, tripsApi } from '../../api';
+import { CircleCheck, Pencil, Plus, Trash2 } from 'lucide-react';
+import { checkInPassengers, loadAll, manualCheckIn, tripsApi } from '../../api';
+import BulkCheckIn, { PassengerRow } from '../../components/BulkCheckIn';
 import Button, { buttonClass } from '../../components/Button';
 import Card from '../../components/Card';
 import ConfirmButton from '../../components/ConfirmButton';
@@ -9,9 +10,10 @@ import ConfirmDialog from '../../components/ConfirmDialog';
 import EmptyState from '../../components/EmptyState';
 import StatusBadge from '../../components/StatusBadge';
 import VehicleBadge from '../../components/VehicleBadge';
-import { formatDate, formatSeats, formatTHB, formatTime } from '../../utils/format';
+import { formatDate, formatTHB, formatTime } from '../../utils/format';
 import type { Booking, TripView } from '../../types';
-import { failure, SERVER_ERROR, success } from '../../utils/notice';
+import { bulkResult, failure, SERVER_ERROR, success } from '../../utils/notice';
+import { passengersOf, usePassengerSelection } from '../../utils/passengers';
 import { useActionFetcher } from '../../utils/useActionFetcher';
 import { routeName, toTripView } from '../../utils/trips';
 
@@ -33,6 +35,9 @@ export async function adminTripsAction({ request }: ActionFunctionArgs) {
       await tripsApi.remove(id);
       return success('ลบเที่ยวรถเรียบร้อยแล้ว');
     }
+    if (intent === 'bulk-check-in') {
+      return bulkResult(await checkInPassengers(form.getAll('passenger').map(String)));
+    }
     if (intent === 'complete') {
       await tripsApi.update(id, { status: 'completed' });
       return success('บันทึกจบเที่ยวเรียบร้อยแล้ว');
@@ -47,10 +52,10 @@ export async function adminTripsAction({ request }: ActionFunctionArgs) {
 // Shows who checked in before the admin completes a trip. Absent passengers are NOT checked in automatically.
 function CompleteTripDialog({ trip, bookings, onClose }: { trip: TripView; bookings: Booking[]; onClose: () => void }) {
   const { send, busy, error } = useActionFetcher(onClose); // the dialog closes only after success
-  const checkedIn = bookings.filter((b) => b.status === 'checked-in');
-  const missing = bookings.filter((b) => b.status === 'confirmed');
-  const count = (list: Booking[]) => list.reduce((sum, b) => sum + b.seatNumbers.length, 0);
-
+  // Counted per passenger (seat), not per booking
+  const passengers = bookings.flatMap(passengersOf);
+  const checkedInCount = passengers.filter((p) => p.checkedIn).length;
+  const selection = usePassengerSelection(passengers);
 
   return (
     <ConfirmDialog
@@ -65,32 +70,29 @@ function CompleteTripDialog({ trip, bookings, onClose }: { trip: TripView; booki
     >
       <div className="grid grid-cols-2 gap-3 text-center">
         <div className="rounded-lg bg-emerald-50 p-3">
-          <p className="text-2xl font-bold text-emerald-700">{count(checkedIn)}</p>
-          <p className="text-xs text-emerald-700">เช็กอินแล้ว</p>
+          <p className="text-2xl font-bold text-emerald-700">{checkedInCount}</p>
+          <p className="text-xs text-emerald-700">เช็กอินแล้ว (คน)</p>
         </div>
         <div className="rounded-lg bg-slate-100 p-3">
-          <p className="text-2xl font-bold text-slate-700">{count(missing)}</p>
-          <p className="text-xs text-slate-600">ยังไม่เช็กอิน</p>
+          <p className="text-2xl font-bold text-slate-700">{passengers.length - checkedInCount}</p>
+          <p className="text-xs text-slate-600">ยังไม่เช็กอิน (คน)</p>
         </div>
       </div>
-      {missing.length > 0 && (
-        <>
-          <p className="mt-4 mb-2 text-sm text-slate-600">ผู้โดยสารที่ยังไม่เช็กอินจะถูกบันทึกว่า "ไม่ได้เข้าร่วมเดินทาง" แก้ไขได้ก่อนจบเที่ยว:</p>
-          <ul className="max-h-48 divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200">
-            {missing.map((b) => (
-              <li key={b.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
-                <span className="min-w-0">
-                  <span className="block truncate font-medium">{b.passengerName}</span>
-                  <span className="text-xs text-slate-500">{b.id} · ที่นั่ง {formatSeats(b.seatNumbers)}</span>
-                </span>
-                <ConfirmButton intent="check-in" id={b.id} icon={UserCheck} title="ยืนยันการเช็กอิน"
-                  description={`ยืนยันว่า ${b.passengerName} ขึ้นรถแล้ว?`} confirmLabel="เช็กอิน">
-                  <UserCheck className="size-4" /> เช็กอิน
-                </ConfirmButton>
+      {selection.openCount > 0 && (
+        <p className="mt-4 text-sm text-slate-600">ผู้โดยสารที่ยังไม่เช็กอินจะถูกบันทึกว่า "ไม่ได้เข้าร่วมเดินทาง" แก้ไขได้ก่อนจบเที่ยว:</p>
+      )}
+      {passengers.length > 0 && (
+        <div className="mt-3 flex flex-col gap-2">
+          <BulkCheckIn selection={selection} />
+          <ul className="max-h-56 divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200">
+            {bookings.map((b) => (
+              <li key={b.id} className="px-3 py-2">
+                <p className="text-xs text-slate-500">{b.passengerName} · {b.id}</p>
+                {passengersOf(b).map((p) => <PassengerRow key={p.key} passenger={p} selection={selection} />)}
               </li>
             ))}
           </ul>
-        </>
+        </div>
       )}
     </ConfirmDialog>
   );

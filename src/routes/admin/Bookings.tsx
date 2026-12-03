@@ -1,19 +1,18 @@
 import { useState } from 'react';
 import { useLoaderData, type ActionFunctionArgs } from 'react-router';
-import { Search, Ticket, UserCheck, Users, X } from 'lucide-react';
-import { bookingsApi, manualCheckIn } from '../../api';
+import { Search, Ticket, UserCheck, X } from 'lucide-react';
+import { bookingsApi, checkInPassengers, manualCheckIn } from '../../api';
 import { ticketsLoader } from '../Tickets';
-import Button from '../../components/Button';
+import BulkCheckIn, { PassengerRow } from '../../components/BulkCheckIn';
 import Card from '../../components/Card';
 import ConfirmButton from '../../components/ConfirmButton';
-import ConfirmDialog from '../../components/ConfirmDialog';
 import EmptyState from '../../components/EmptyState';
 import StatusBadge from '../../components/StatusBadge';
 import { formatDate, formatSeats, formatTHB, formatTime } from '../../utils/format';
 import { bookingStatus } from '../../utils/bookingStatus';
-import { failure, SERVER_ERROR, success } from '../../utils/notice';
+import { bulkResult, failure, SERVER_ERROR, success } from '../../utils/notice';
+import { checkedSeats, passengersOf, usePassengerSelection } from '../../utils/passengers';
 import { routeName } from '../../utils/trips';
-import { useActionFetcher } from '../../utils/useActionFetcher';
 
 // Reuses the passenger tickets loader: bookings joined with their trips
 export const bookingsLoader = ticketsLoader;
@@ -24,18 +23,7 @@ export async function bookingsAction({ request }: ActionFunctionArgs) {
   const intent = form.get('intent');
 
   if (intent === 'bulk-check-in') {
-    const ids = form.getAll('id').map(String);
-    const failed: string[] = [];
-    // One booking at a time, reusing the same rules as a single manual check-in
-    for (const id of ids) {
-      const error = await manualCheckIn(id).catch(() => `${id}: ${SERVER_ERROR}`);
-      if (error) failed.push(error);
-    }
-    const done = ids.length - failed.length;
-    if (failed.length === 0) return success(`เช็กอินสำเร็จ ${done} รายการ`);
-    const message = `สำเร็จ ${done} รายการ · ไม่สำเร็จ ${failed.length} รายการ: ${failed.join(', ')}`;
-    // Partial success: return normally so the list refreshes; total failure keeps the page data
-    return done > 0 ? { ok: false, message } : failure(message);
+    return bulkResult(await checkInPassengers(form.getAll('passenger').map(String)));
   }
 
   const id = String(form.get('id'));
@@ -54,48 +42,20 @@ export async function bookingsAction({ request }: ActionFunctionArgs) {
 
 type BookingRow = Awaited<ReturnType<typeof bookingsLoader>>['tickets'][number];
 
-// Only bookings that are not checked in yet and not cancelled can be checked in by the admin
-const canCheckIn = (t: BookingRow) => t.status === 'confirmed' && t.trip.status !== 'cancelled';
+// Bookings with at least one passenger not checked in yet (and nothing cancelled)
+const canCheckIn = (t: BookingRow) =>
+  t.status !== 'cancelled' && t.trip.status !== 'cancelled' && checkedSeats(t).length < t.seatNumbers.length;
 
 export default function Bookings() {
   const { tickets } = useLoaderData<typeof bookingsLoader>();
   const [search, setSearch] = useState('');
-  const [selected, setSelected] = useState<string[]>([]);
-  const [isBulkOpen, setIsBulkOpen] = useState(false);
-  const bulk = useActionFetcher(() => setIsBulkOpen(false));
 
   const text = search.trim().toLowerCase();
   const shown = tickets.filter(
     (t) => t.passengerName.toLowerCase().includes(text) || t.phone.includes(text) || t.id.toLowerCase().includes(text),
   );
-
-  // Checked-in bookings drop out of the selection by themselves after the data refreshes
-  const chosen = tickets.filter((t) => selected.includes(t.id) && canCheckIn(t));
-  const selectable = shown.filter(canCheckIn);
-  const allSelected = selectable.length > 0 && selectable.every((t) => selected.includes(t.id));
-  const someSelected = selectable.some((t) => selected.includes(t.id));
-
-  function toggle(id: string) {
-    setSelected(selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id]);
-  }
-
-  function toggleAll() {
-    const ids = selectable.map((t) => t.id);
-    setSelected(allSelected ? selected.filter((id) => !ids.includes(id)) : [...new Set([...selected, ...ids])]);
-  }
-
-  function checkInSelected() {
-    const form = new FormData();
-    form.append('intent', 'bulk-check-in');
-    chosen.forEach((t) => form.append('id', t.id));
-    bulk.send(form);
-  }
-
-  function closeBulk() {
-    if (bulk.busy) return;
-    bulk.clearError();
-    setIsBulkOpen(false);
-  }
+  // Every passenger (seat) of the shown bookings that the admin may check in
+  const selection = usePassengerSelection(shown.filter(canCheckIn).flatMap(passengersOf));
 
   return (
     <div className="flex flex-col gap-5">
@@ -107,48 +67,10 @@ export default function Bookings() {
         </label>
       </div>
 
-      {/* Bulk check-in toolbar */}
-      <Card className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4 text-sm">
-          <label className="flex items-center gap-2 font-medium">
-            <input
-              type="checkbox"
-              className="size-4 accent-blue-600"
-              checked={allSelected}
-              disabled={selectable.length === 0}
-              ref={(el) => { if (el) el.indeterminate = someSelected && !allSelected; }}
-              onChange={toggleAll}
-            />
-            เลือกทั้งหมด
-          </label>
-          <span className="text-slate-500">เลือกแล้ว {chosen.length} รายการ</span>
-        </div>
-        <Button type="button" small disabled={chosen.length === 0} onClick={() => setIsBulkOpen(true)}>
-          <UserCheck className="size-4" /> เช็กอินที่เลือก ({chosen.length})
-        </Button>
+      {/* Bulk check-in per passenger */}
+      <Card>
+        <BulkCheckIn selection={selection} />
       </Card>
-
-      {isBulkOpen && (
-        <ConfirmDialog
-          icon={Users}
-          title={`เช็กอิน ${chosen.length} รายการ`}
-          description="ยืนยันว่าผู้โดยสารเหล่านี้ขึ้นรถแล้ว รวมถึงการแก้ไขเที่ยวรถที่จบไปแล้ว"
-          confirmLabel="ยืนยันเช็กอินทั้งหมด"
-          busy={bulk.busy}
-          error={bulk.error}
-          onConfirm={checkInSelected}
-          onCancel={closeBulk}
-        >
-          <ul className="max-h-48 divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200 text-sm">
-            {chosen.map((t) => (
-              <li key={t.id} className="flex justify-between gap-2 px-3 py-2">
-                <span className="truncate">{t.passengerName}</span>
-                <span className="shrink-0 text-slate-500">{t.id}</span>
-              </li>
-            ))}
-          </ul>
-        </ConfirmDialog>
-      )}
 
       <Card className="overflow-hidden p-0!">
         {shown.length === 0 ? (
@@ -165,22 +87,22 @@ export default function Bookings() {
                   const eligible = canCheckIn(t);
                   return (
                     <tr key={t.id}>
-                      <td className="font-semibold lg:whitespace-nowrap">
-                        {eligible ? (
-                          <label className="flex items-center gap-2">
-                            <input type="checkbox" className="size-4 accent-blue-600" aria-label={`เลือก ${t.id}`}
-                              checked={selected.includes(t.id)} onChange={() => toggle(t.id)} />
-                            {t.id}
-                          </label>
-                        ) : (
-                          <span className="lg:pl-6">{t.id}</span>
-                        )}
+                      <td className="font-semibold lg:whitespace-nowrap">{t.id}</td>
+                      <td data-label="ผู้โดยสาร" className="max-lg:flex-col max-lg:items-stretch max-lg:gap-1">
+                        <div className="w-full lg:min-w-64">
+                          <p className="text-left">{t.passengerName} <span className="text-slate-500">{t.phone}</span></p>
+                          {eligible && passengersOf(t).map((p) => <PassengerRow key={p.key} passenger={p} selection={selection} />)}
+                        </div>
                       </td>
-                      <td data-label="ผู้โดยสาร" className="lg:whitespace-nowrap"><span>{t.passengerName}<br /><span className="text-slate-500">{t.phone}</span></span></td>
                       <td data-label="เที่ยวรถ" className="lg:whitespace-nowrap"><span>{routeName(t.trip)}<br /><span className="text-slate-500">{formatDate(t.trip.departureTime)} {formatTime(t.trip.departureTime)}</span></span></td>
                       <td data-label="ที่นั่ง" className="lg:max-w-40">{formatSeats(t.seatNumbers)}</td>
                       <td data-label="ยอดชำระ">{formatTHB(t.totalPrice)}</td>
-                      <td data-label="สถานะ"><StatusBadge status={status} /></td>
+                      <td data-label="สถานะ">
+                        <span className="flex flex-col items-end gap-1 lg:items-start">
+                          <StatusBadge status={status} />
+                          {t.seatNumbers.length > 1 && <span className="text-xs text-slate-500">เช็กอิน {checkedSeats(t).length}/{t.seatNumbers.length} คน</span>}
+                        </span>
+                      </td>
                       <td data-label={eligible ? 'จัดการ' : undefined}>
                         <div className="flex gap-1">
                           {eligible && (

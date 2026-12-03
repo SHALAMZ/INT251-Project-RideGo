@@ -7,6 +7,7 @@ import Button from '../../components/Button';
 import Card from '../../components/Card';
 import FormField from '../../components/FormField';
 import { formatSeats } from '../../utils/format';
+import { checkedSeats } from '../../utils/passengers';
 import { useQrScanner } from '../../utils/useQrScanner';
 
 type Result = { ok: boolean; message: string };
@@ -18,10 +19,12 @@ export async function checkInAction({ request }: ActionFunctionArgs): Promise<Re
     const booking = await bookingsApi.get(bookingId);
     const trip = await tripsApi.get(booking.tripId);
     if (booking.status === 'cancelled') return { ok: false, message: `การจอง ${booking.id} ถูกยกเลิกแล้ว` };
-    if (booking.status === 'checked-in') return { ok: false, message: `${booking.id} เช็กอินไปแล้ว` };
+    const remaining = booking.seatNumbers.filter((s) => !checkedSeats(booking).includes(s));
+    if (remaining.length === 0) return { ok: false, message: `${booking.id} เช็กอินไปแล้ว` };
     if (trip.status !== 'scheduled') return { ok: false, message: 'เที่ยวรถนี้ปิดการเช็กอินแล้ว หากผู้โดยสารขึ้นรถจริง ให้แก้ไขที่หน้ารายการจอง' };
-    await bookingsApi.update(booking.id, { status: 'checked-in' });
-    return { ok: true, message: `เช็กอินสำเร็จ: ${booking.passengerName} · ที่นั่ง ${formatSeats(booking.seatNumbers)}` };
+    // Scanning the QR checks in every passenger of the booking who has not boarded yet
+    await bookingsApi.update(booking.id, { status: 'checked-in', checkedInSeats: booking.seatNumbers });
+    return { ok: true, message: `เช็กอินสำเร็จ: ${booking.passengerName} · ที่นั่ง ${formatSeats(remaining)}` };
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) return { ok: false, message: `ไม่พบการจอง ${bookingId} หรือเที่ยวรถของการจองนี้` };
     throw error;

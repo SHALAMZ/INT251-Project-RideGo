@@ -35,6 +35,7 @@ export interface Booking {
   seatNumbers: number[];
   totalPrice: number;
   status: BookingStatus;
+  checkedInSeats?: number[]; // seats whose passengers have boarded (older records may not have it)
   rating: number | null;
   review: string;
 }

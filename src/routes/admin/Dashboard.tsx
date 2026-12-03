@@ -6,13 +6,14 @@ import Card from '../../components/Card';
 import SeatBadge from '../../components/SeatBadge';
 import StatCard from '../../components/StatCard';
 import { formatDate, formatTime } from '../../utils/format';
+import { checkedSeats } from '../../utils/passengers';
 import { routeName, upcomingTrips, VEHICLE_LABEL } from '../../utils/trips';
 
 export async function dashboardLoader() {
   const data = await loadAll();
   const checkedIn = data.bookings
-    .filter((b) => b.status === 'checked-in')
-    .reduce((sum, b) => sum + b.seatNumbers.length, 0);
+    .filter((b) => b.status !== 'cancelled')
+    .reduce((sum, b) => sum + checkedSeats(b).length, 0);
   return {
     totalTrips: data.trips.length,
     totalBookings: data.bookings.filter((b) => b.status !== 'cancelled').length,
