@@ -62,14 +62,19 @@ npm run reset-db   # รีเซ็ตข้อมูลกลับเป็�
 ## โครงสร้างโปรเจกต์
 
 ```
-db.seed.json       ข้อมูลตั้งต้น
+db.seed.json         ข้อมูล
 src/
-  api/             ฟังก์ชันเรียก json-server
-  components/      คอมโพเนนต์ที่ใช้ซ้ำ (23 ไฟล์)
-  context/         PassengerContext (useReducer) เก็บผู้โดยสารปัจจุบัน
-  routes/          แต่ละหน้า พร้อม loader/action ของตัวเอง (admin/ คือฝั่งผู้ดูแล)
-  types/           TypeScript types
-  utils/           ฟังก์ชันคำนวณและ custom hooks
-  router.tsx       กำหนดเส้นทางทั้งหมด
-  main.tsx         จุดเริ่มต้นของแอป
+  api/               ฟังก์ชันเรียก json-server
+  components/
+    shared/          คอมโพเนนต์ที่ใช้ทั้งสองฝั่ง (11 ไฟล์)
+    passenger/       คอมโพเนนต์ฝั่งผู้โดยสาร (6 ไฟล์)
+    admin/           คอมโพเนนต์ฝั่งผู้ดูแล (6 ไฟล์)
+  context/           PassengerContext (useReducer) เก็บผู้โดยสารปัจจุบัน
+  routes/
+    passenger/       หน้าฝั่งผู้โดยสาร พร้อม loader/action ของตัวเอง
+    admin/           หน้าฝั่งผู้ดูแล
+  types/             TypeScript types
+  utils/             ฟังก์ชันคำนวณและ custom hooks
+  router.tsx         กำหนดเส้นทางทั้งหมด
+  main.tsx           จุดเริ่มต้นของแอป
 ```
