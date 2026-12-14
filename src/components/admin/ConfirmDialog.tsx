@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
-import Button from './Button';
-import Modal from './Modal';
+import Button from '../Button';
+import Modal from '../Modal';
 
 export interface ConfirmDialogProps {
   icon: LucideIcon;

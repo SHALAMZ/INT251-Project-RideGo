@@ -1,8 +1,8 @@
 import { Link, NavLink, Outlet, useNavigation } from 'react-router';
 import { House, LogOut, Search, Ticket } from 'lucide-react';
-import logo from '../assets/logo.svg';
-import logoWhite from '../assets/logo-white.svg';
-import CompletionModal from '../components/CompletionModal';
+import logo from '../../assets/logo.svg';
+import logoWhite from '../../assets/logo-white.svg';
+import CompletionModal from '../../components/passenger/CompletionModal';
 import ModeSwitch from '../../components/ModeSwitch';
 import { usePassenger } from '../../context/PassengerContext';
 

@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
-import Button, { type Variant } from './Button';
+import Button, { type Variant } from '../Button';
 import ConfirmDialog, { type ConfirmDialogProps } from './ConfirmDialog';
-import { useActionFetcher } from '../utils/useActionFetcher';
+import { useActionFetcher } from '../../utils/useActionFetcher';
 
 type DialogText = Omit<ConfirmDialogProps, 'onConfirm' | 'onCancel' | 'children' | 'busy' | 'error'>;
 

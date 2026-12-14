@@ -1,13 +1,13 @@
 import { Link } from 'react-router';
 import { Star } from 'lucide-react';
-import type { TripView } from '../types';
-import { formatDate, formatTHB } from '../utils/format';
-import { canBook, VEHICLE_LABEL } from '../utils/trips';
-import { buttonClass } from './Button';
-import Card from './Card';
-import SeatBadge from './SeatBadge';
+import type { TripView } from '../../types';
+import { formatDate, formatTHB } from '../../utils/format';
+import { canBook, VEHICLE_LABEL } from '../../utils/trips';
+import { buttonClass } from '../Button';
+import Card from '../Card';
+import SeatBadge from '../SeatBadge';
 import RouteTimeline from './RouteTimeline';
-import VehicleBadge from './VehicleBadge';
+import VehicleBadge from '../VehicleBadge';
 
 interface TripCardProps {
   trip: TripView;

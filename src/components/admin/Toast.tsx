@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CircleAlert, CircleCheck, X } from 'lucide-react';
-import type { Notice } from '../types';
+import type { Notice } from '../../types';
 
 // Shows an action result for a few seconds. A new notice object shows it again.
 export default function Toast({ notice }: { notice?: Notice | null }) {

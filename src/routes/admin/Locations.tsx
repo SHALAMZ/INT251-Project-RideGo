@@ -4,9 +4,9 @@ import { MapPin, Pencil, Trash2 } from 'lucide-react';
 import { locationsApi, tripsApi } from '../../api';
 import Button from '../../components/Button';
 import Card from '../../components/Card';
-import ConfirmButton from '../../components/ConfirmButton';
+import ConfirmButton from '../../components/admin/ConfirmButton';
 import FormField from '../../components/FormField';
-import Toast from '../../components/Toast';
+import Toast from '../../components/admin/Toast';
 import type { Location, Notice } from '../../types';
 import { newId } from '../../utils/format';
 

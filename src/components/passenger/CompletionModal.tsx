@@ -1,9 +1,10 @@
 import { useNavigate } from 'react-router';
 import { CircleCheck } from 'lucide-react';
-import { usePassenger } from '../context/PassengerContext';
-import { useCompletedTrip } from '../utils/useCompletedTrip';
-import Button from './Button';
-import Modal from './Modal';
+import { usePassenger } from '../../context/PassengerContext';
+import { useCompletedTrip } from '../../utils/useCompletedTrip';
+
+import Button from '../Button';
+import Modal from '../Modal';
 
 // Pops up once when the passenger's checked-in trip is marked completed
 export default function CompletionModal() {

@@ -1,15 +1,15 @@
 import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { QRCodeSVG } from 'qrcode.react';
 import { ArrowLeft, QrCode, Star, TicketX } from 'lucide-react';
-import { bookingsApi, loadAll } from '../api';
-import { buttonClass } from '../components/Button';
-import Card from '../components/Card';
-import StarRating from '../components/StarRating';
-import StatusBadge from '../components/StatusBadge';
-import VehicleBadge from '../components/VehicleBadge';
-import { formatDate, formatSeats, formatTHB, formatTime } from '../utils/format';
-import { bookingStatus, canReview, showQrCode } from '../utils/bookingStatus';
-import { toTripView, VEHICLE_LABEL } from '../utils/trips';
+import { bookingsApi, loadAll } from '../../api';
+import { buttonClass } from '../../components/Button';
+import Card from '../../components/Card';
+import StarRating from '../../components/StarRating';
+import StatusBadge from '../../components/StatusBadge';
+import VehicleBadge from '../../components/VehicleBadge';
+import { formatDate, formatSeats, formatTHB, formatTime } from '../../utils/format';
+import { bookingStatus, canReview, showQrCode } from '../../utils/bookingStatus';
+import { toTripView, VEHICLE_LABEL } from '../../utils/trips';
 
 export async function ticketLoader({ params }: LoaderFunctionArgs) {
   const [booking, data] = await Promise.all([bookingsApi.get(params.id ?? ''), loadAll()]);

@@ -1,5 +1,5 @@
-import type { TripView } from '../types';
-import { formatDuration, formatTime } from '../utils/format';
+import type { TripView } from '../../types';
+import { formatDuration, formatTime } from '../../utils/format';
 
 // Departure on the left, dashed route line in the middle, arrival on the right
 export default function RouteTimeline({ trip }: { trip: TripView }) {

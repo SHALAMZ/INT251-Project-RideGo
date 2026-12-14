@@ -4,7 +4,7 @@ import { loadAll } from '../../api';
 import { buttonClass } from '../../components/Button';
 import Card from '../../components/Card';
 import SeatBadge from '../../components/SeatBadge';
-import StatCard from '../../components/StatCard';
+import StatCard from '../../components/admin/StatCard';
 import { formatDate, formatTime } from '../../utils/format';
 import { checkedSeats } from '../../utils/passengers';
 import { routeName, upcomingTrips, VEHICLE_LABEL } from '../../utils/trips';

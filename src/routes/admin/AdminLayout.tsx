@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useFetcher, useLocation, useNavigation } from 'r
 import { Bus, Check, ChevronDown, LayoutDashboard, MapPin, QrCode, Ticket, UserRound } from 'lucide-react';
 import logo from '../../assets/logo.svg';
 import ModeSwitch from '../../components/ModeSwitch';
-import Toast from '../../components/Toast';
+import Toast from '../../components/admin/Toast';
 import type { Notice } from '../../types';
 import { ADMIN_FETCHER_KEY } from '../../utils/useActionFetcher';
 import { useDismiss } from '../../utils/useDismiss';

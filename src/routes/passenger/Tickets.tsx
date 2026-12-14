@@ -1,17 +1,17 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLoaderData, useSearchParams } from 'react-router';
 import { Armchair, CalendarDays, CircleCheck, Phone, Ticket, UserRound } from 'lucide-react';
-import { loadAll } from '../api';
-import Button, { buttonClass } from '../components/Button';
-import Card from '../components/Card';
-import EmptyState from '../components/EmptyState';
-import FormField from '../components/FormField';
-import StatusBadge from '../components/StatusBadge';
-import VehicleBadge from '../components/VehicleBadge';
-import { usePassenger } from '../context/PassengerContext';
-import { formatDate, formatSeats, formatTHB, formatTime } from '../utils/format';
-import { bookingStatus } from '../utils/bookingStatus';
-import { routeName, toTripView } from '../utils/trips';
+import { loadAll } from "../../api";
+import Button, { buttonClass } from '../../components/Button';
+import Card from '../../components/Card';
+import EmptyState from '../../components/EmptyState';
+import FormField from '../../components/FormField';
+import StatusBadge from '../../components/StatusBadge';
+import VehicleBadge from '../../components/VehicleBadge';
+import { usePassenger } from '../../context/PassengerContext';
+import { formatDate, formatSeats, formatTHB, formatTime } from '../../utils/format';
+import { bookingStatus } from '../../utils/bookingStatus';
+import { routeName, toTripView } from '../../utils/trips';
 
 export async function ticketsLoader() {
   const data = await loadAll();

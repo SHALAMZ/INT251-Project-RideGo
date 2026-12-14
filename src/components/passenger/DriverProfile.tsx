@@ -1,7 +1,7 @@
 import { BadgeCheck, UserRound } from 'lucide-react';
-import type { Booking, Driver } from '../types';
-import Card from './Card';
-import StarRating from './StarRating';
+import type { Booking, Driver } from '../../types';
+import Card from '../Card';
+import StarRating from '../StarRating';
 
 interface DriverProfileProps {
   driver: Driver;

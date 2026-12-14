@@ -1,12 +1,13 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { Form, useNavigation } from 'react-router';
 import { Bus, CircleDot, MapPin, Navigation, UserRound } from 'lucide-react';
-import type { Driver, Location, Trip, VehicleType } from '../types';
-import { DEFAULT_CAPACITY, locationOptions } from '../utils/trips';
-import Button from './Button';
-import Card from './Card';
-import Dropdown from './Dropdown';
-import FormField from './FormField';
+import type { Driver, Location, Trip, VehicleType } from '../../types';
+import { DEFAULT_CAPACITY, locationOptions } from '../../utils/trips';
+
+import Button from '../Button';
+import Card from '../Card';
+import Dropdown from '../Dropdown';
+import FormField from '../FormField';
 
 // Every form field is kept as a string while editing
 type TripFields = { [K in keyof Omit<Trip, 'id'>]: string };

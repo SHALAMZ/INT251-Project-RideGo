@@ -4,7 +4,7 @@ import { loadAll } from '../../api';
 import Card from '../../components/Card';
 import EmptyState from '../../components/EmptyState';
 import SearchForm from '../../components/passenger/SearchForm';
-import TripCard from '../components/TripCard';
+import TripCard from '../../components/passenger/TripCard';
 import { formatTHB } from '../../utils/format';
 import { upcomingTrips } from '../../utils/trips';
 

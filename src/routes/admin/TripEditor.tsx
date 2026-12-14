@@ -1,6 +1,6 @@
 import { Link, redirect, useLoaderData, type ActionFunctionArgs, type LoaderFunctionArgs } from 'react-router';
 import { driversApi, locationsApi, tripsApi } from '../../api';
-import TripForm from '../../components/TripForm';
+import TripForm from '../../components/admin/TripForm';
 import type { Trip, TripStatus, VehicleType } from '../../types';
 import { newId } from '../../utils/format';
 import { ArrowLeft } from 'lucide-react';

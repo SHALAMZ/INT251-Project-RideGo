@@ -1,6 +1,6 @@
 import { SteeringWheel } from 'lucide-react';
-import type { VehicleType } from '../types';
-import { formatSeat } from '../utils/format';
+import type { VehicleType } from '../../types';
+import { formatSeat } from '../../utils/format';
 
 interface SeatPreviewProps {
   vehicleType: VehicleType;

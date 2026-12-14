@@ -8,7 +8,7 @@ import { bookingsApi, loadAll, tripsApi } from '../../api';
 import Button from '../../components/Button';
 import Card from '../../components/Card';
 import FormField from '../../components/FormField';
-import RouteTimeline from '../components/RouteTimeline';
+import RouteTimeline from "../../components/passenger/RouteTimeline";
 import StarRating from '../../components/StarRating';
 import { formatDate, formatSeats } from '../../utils/format';
 import { canReview } from '../../utils/bookingStatus';
