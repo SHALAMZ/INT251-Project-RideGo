@@ -3,8 +3,8 @@ import { House, LogOut, Search, Ticket } from 'lucide-react';
 import logo from '../assets/logo.svg';
 import logoWhite from '../assets/logo-white.svg';
 import CompletionModal from '../components/CompletionModal';
-import ModeSwitch from '../components/ModeSwitch';
-import { usePassenger } from '../context/PassengerContext';
+import ModeSwitch from '../../components/ModeSwitch';
+import { usePassenger } from '../../context/PassengerContext';
 
 const passengerLinks = [
   { to: '/', label: 'หน้าแรก', icon: House, end: true },

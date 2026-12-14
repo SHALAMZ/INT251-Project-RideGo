@@ -4,21 +4,21 @@ import {
   type ActionFunctionArgs, type LoaderFunctionArgs,
 } from 'react-router';
 import { Armchair, CalendarDays, Clock, Luggage, Phone, Ticket, UserRound, Users } from 'lucide-react';
-import { bookingsApi, loadAll, tripsApi } from '../api';
-import Button from '../components/Button';
-import Card from '../components/Card';
+import { bookingsApi, loadAll, tripsApi } from '../../api';
+import Button from '../../components/Button';
+import Card from '../../components/Card';
 import DriverProfile from '../components/DriverProfile';
-import Dropdown from '../components/Dropdown';
-import FormField from '../components/FormField';
-import SeatBadge from '../components/SeatBadge';
-import StatusBadge from '../components/StatusBadge';
+import Dropdown from '../../components/Dropdown';
+import FormField from '../../components/FormField';
+import SeatBadge from '../../components/SeatBadge';
+import StatusBadge from '../../components/StatusBadge';
 import RouteTimeline from '../components/RouteTimeline';
 import SeatPreview from '../components/SeatPreview';
-import VehicleBadge from '../components/VehicleBadge';
-import { usePassenger } from '../context/PassengerContext';
-import type { Booking } from '../types';
-import { formatDate, formatDuration, formatSeat, formatTHB, newId } from '../utils/format';
-import { bookedSeats, canBook, driverStats, hasDeparted, toTripView, VEHICLE_LABEL } from '../utils/trips';
+import VehicleBadge from '../../components/VehicleBadge';
+import { usePassenger } from '../../context/PassengerContext';
+import type { Booking } from '../../types';
+import { formatDate, formatDuration, formatSeat, formatTHB, newId } from '../../utils/format';
+import { bookedSeats, canBook, driverStats, hasDeparted, toTripView, VEHICLE_LABEL } from '../../utils/trips';
 
 export async function tripDetailLoader({ params }: LoaderFunctionArgs) {
   const data = await loadAll();

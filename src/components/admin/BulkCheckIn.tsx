@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { UserCheck, Users } from 'lucide-react';
-import Button from './Button';
+import Button from '../Button';
 import ConfirmDialog from './ConfirmDialog';
-import StatusBadge from './StatusBadge';
-import { formatSeat } from '../utils/format';
-import type { PassengerSelection, SeatPassenger } from '../utils/passengers';
-import { useActionFetcher } from '../utils/useActionFetcher';
+import StatusBadge from '../StatusBadge';
+import { formatSeat } from '../../utils/format';
+import type { PassengerSelection, SeatPassenger } from '../../utils/passengers';
+import { useActionFetcher } from '../../utils/useActionFetcher';
 
 // One passenger line: checkbox, name or number, seat and check-in status
 export function PassengerRow({ passenger: p, selection }: { passenger: SeatPassenger; selection: PassengerSelection }) {

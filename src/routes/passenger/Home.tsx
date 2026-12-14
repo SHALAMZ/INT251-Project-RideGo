@@ -1,12 +1,12 @@
 import { Link, useLoaderData } from 'react-router';
 import { ChevronRight, MapPin } from 'lucide-react';
-import { loadAll } from '../api';
-import Card from '../components/Card';
-import EmptyState from '../components/EmptyState';
-import SearchForm from '../components/SearchForm';
+import { loadAll } from '../../api';
+import Card from '../../components/Card';
+import EmptyState from '../../components/EmptyState';
+import SearchForm from '../../components/passenger/SearchForm';
 import TripCard from '../components/TripCard';
-import { formatTHB } from '../utils/format';
-import { upcomingTrips } from '../utils/trips';
+import { formatTHB } from '../../utils/format';
+import { upcomingTrips } from '../../utils/trips';
 
 export async function homeLoader() {
   const data = await loadAll();

@@ -3,7 +3,7 @@ import { useLoaderData, type ActionFunctionArgs } from 'react-router';
 import { Search, Ticket, UserCheck, X } from 'lucide-react';
 import { bookingsApi, checkInPassengers, manualCheckIn } from '../../api';
 import { ticketsLoader } from '../Tickets';
-import BulkCheckIn, { PassengerRow } from '../../components/BulkCheckIn';
+import BulkCheckIn, { PassengerRow } from '../../components/admin/BulkCheckIn';
 import Card from '../../components/Card';
 import ConfirmButton from '../../components/ConfirmButton';
 import EmptyState from '../../components/EmptyState';

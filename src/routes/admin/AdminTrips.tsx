@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLoaderData, type ActionFunctionArgs } from 'react-router';
 import { CircleCheck, Pencil, Plus, Trash2 } from 'lucide-react';
 import { checkInPassengers, loadAll, manualCheckIn, tripsApi } from '../../api';
-import BulkCheckIn, { PassengerRow } from '../../components/BulkCheckIn';
+import BulkCheckIn, { PassengerRow } from '../../components/admin/BulkCheckIn';
 import Button, { buttonClass } from '../../components/Button';
 import Card from '../../components/Card';
 import ConfirmButton from '../../components/ConfirmButton';

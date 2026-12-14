@@ -1,11 +1,11 @@
 import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
 import { SearchX } from 'lucide-react';
-import { loadAll } from '../api';
-import Card from '../components/Card';
-import EmptyState from '../components/EmptyState';
-import SearchForm from '../components/SearchForm';
+import { loadAll } from '../../api';
+import Card from '../../components/Card';
+import EmptyState from '../../components/EmptyState';
+import SearchForm from '../../components/passenger/SearchForm';
 import TripCard from '../components/TripCard';
-import { filterTrips, upcomingTrips } from '../utils/trips';
+import { filterTrips, upcomingTrips } from '../../utils/trips';
 
 export async function tripListLoader({ request }: LoaderFunctionArgs) {
   const params = new URL(request.url).searchParams;

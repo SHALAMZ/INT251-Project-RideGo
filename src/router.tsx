@@ -1,13 +1,13 @@
 import { createBrowserRouter } from 'react-router';
-import RootLayout from './routes/RootLayout';
+import RootLayout from './routes/passenger/RootLayout';
 import ErrorPage from './routes/ErrorPage';
 import NotFound from './routes/NotFound';
-import Home, { homeLoader } from './routes/Home';
-import TripList, { tripListLoader } from './routes/TripList';
-import TripDetail, { tripDetailAction, tripDetailLoader } from './routes/TripDetail';
+import Home, { homeLoader } from './routes/passenger/Home';
+import TripList, { tripListLoader } from './routes/passenger/TripList';
+import TripDetail, { tripDetailAction, tripDetailLoader } from './routes/passenger/TripDetail';
 import Tickets, { ticketsLoader } from './routes/Tickets';
 import TicketDetail, { ticketLoader } from './routes/TicketDetail';
-import Review, { reviewAction, reviewLoader } from './routes/Review';
+import Review, { reviewAction, reviewLoader } from './routes/passenger/Review';
 import AdminLayout from './routes/admin/AdminLayout';
 import Dashboard, { dashboardLoader } from './routes/admin/Dashboard';
 import AdminTrips, { adminTripsAction, adminTripsLoader } from './routes/admin/AdminTrips';

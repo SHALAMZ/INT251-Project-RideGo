@@ -4,15 +4,15 @@ import {
   type ActionFunctionArgs, type LoaderFunctionArgs,
 } from 'react-router';
 import { ArrowLeft, Armchair, CalendarDays } from 'lucide-react';
-import { bookingsApi, loadAll, tripsApi } from '../api';
-import Button from '../components/Button';
-import Card from '../components/Card';
-import FormField from '../components/FormField';
+import { bookingsApi, loadAll, tripsApi } from '../../api';
+import Button from '../../components/Button';
+import Card from '../../components/Card';
+import FormField from '../../components/FormField';
 import RouteTimeline from '../components/RouteTimeline';
-import StarRating from '../components/StarRating';
-import { formatDate, formatSeats } from '../utils/format';
-import { canReview } from '../utils/bookingStatus';
-import { driverStats, toTripView } from '../utils/trips';
+import StarRating from '../../components/StarRating';
+import { formatDate, formatSeats } from '../../utils/format';
+import { canReview } from '../../utils/bookingStatus';
+import { driverStats, toTripView } from '../../utils/trips';
 
 
 const RATING_LABELS = ['', 'ควรปรับปรุง', 'พอใช้', 'ดี', 'ดีมาก', 'ยอดเยี่ยม'];

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Form } from 'react-router';
 import { ArrowUpDown, CalendarDays, Clock, MapPin, Navigation, Search, Users } from 'lucide-react';
-import type { Location } from '../types';
-import { locationOptions } from '../utils/trips';
-import Button from './Button';
-import Dropdown from './Dropdown';
-import FormField from './FormField';
+import type { Location } from '../../types';
+import { locationOptions } from '../../utils/trips';
+import Button from '../Button';
+import Dropdown from '../Dropdown';
+import FormField from '../FormField';
 
 interface SearchFormProps {
   locations: Location[];
