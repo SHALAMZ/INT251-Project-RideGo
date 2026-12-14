@@ -39,10 +39,10 @@ export default function SearchForm({ locations, params = new URLSearchParams() }
   }
 
   return (
-    <Form method="get" action="/trips" className="flex flex-col gap-3 lg:flex-row lg:items-end">
+    <Form method="get" action="/trips" className="flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end">
       {params.get('type') && <input type="hidden" name="type" value={params.get('type') ?? ''} />}
 
-      <div className="flex flex-col lg:flex-[2] lg:flex-row lg:items-end lg:gap-2">
+      <div className="flex flex-col lg:flex-[1_1_100%] lg:flex-row lg:items-end lg:gap-2">
         <div className="min-w-0 flex-1">
           <Dropdown name="from" label="ต้นทาง" icon={MapPin} searchable options={stations(to)} value={from} onChange={setFrom} />
         </div>
@@ -59,7 +59,7 @@ export default function SearchForm({ locations, params = new URLSearchParams() }
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 lg:flex-[1.6]">
+      <div className="grid min-w-0 grid-cols-2 gap-3 lg:flex-[1.6]">
         <FormField label="วันที่เดินทาง" icon={CalendarDays}>
           <input type="date" name="date" className="input" defaultValue={params.get('date') ?? ''} />
         </FormField>
