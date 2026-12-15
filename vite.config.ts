@@ -7,5 +7,4 @@ export default defineConfig({
   // json-server writes db.json on every booking change. Without this, Vite sees the change
   // and reloads the whole browser page, which closes any open dialog.
   server: { watch: { ignored: ['**/db.json', '**/db.seed.json'] } },
-  build: { chunkSizeWarningLimit: 900 }, // html5-qrcode is a large library
 });

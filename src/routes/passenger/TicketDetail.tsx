@@ -1,6 +1,5 @@
 import { Link, useLoaderData, type LoaderFunctionArgs } from 'react-router';
-import { QRCodeSVG } from 'qrcode.react';
-import { ArrowLeft, QrCode, Star, TicketX } from 'lucide-react';
+import { ArrowLeft, Star, Ticket, TicketX } from 'lucide-react';
 import { bookingsApi, loadAll } from '../../api';
 import { buttonClass } from '../../components/Button';
 import Card from '../../components/Card';
@@ -8,7 +7,7 @@ import StarRating from '../../components/StarRating';
 import StatusBadge from '../../components/StatusBadge';
 import VehicleBadge from '../../components/VehicleBadge';
 import { formatDate, formatSeats, formatTHB, formatTime } from '../../utils/format';
-import { bookingStatus, canReview, showQrCode } from '../../utils/bookingStatus';
+import { bookingStatus, canReview, showCheckInCode } from '../../utils/bookingStatus';
 import { toTripView, VEHICLE_LABEL } from '../../utils/trips';
 
 export async function ticketLoader({ params }: LoaderFunctionArgs) {
@@ -56,10 +55,11 @@ export default function TicketDetail() {
           </dl>
         </div>
         <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 p-4 text-center">
-          {showQrCode(booking, trip) ? (
+          {showCheckInCode(booking, trip) ? (
             <>
-              <QRCodeSVG value={booking.id} size={160} />
-              <p className="mt-2 flex items-center gap-1 text-xs text-slate-500"><QrCode className="size-4" /> แสดง QR นี้ตอนเช็กอิน</p>
+              <p className="flex items-center gap-1 text-xs text-slate-500"><Ticket className="size-4" /> รหัสการจอง</p>
+              <p className="mt-2 font-mono text-3xl font-bold tracking-wider text-blue-700 break-all">{booking.id}</p>
+              <p className="mt-2 text-xs text-slate-500">แจ้งรหัสนี้กับเจ้าหน้าที่ตอนเช็กอิน</p>
             </>
           ) : (
             <>

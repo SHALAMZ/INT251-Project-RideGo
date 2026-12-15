@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useFetcher, useLocation, useNavigation } from 'react-router';
-import { Bus, Check, ChevronDown, LayoutDashboard, MapPin, QrCode, Ticket, UserRound } from 'lucide-react';
+import { Bus, Check, ChevronDown, LayoutDashboard, MapPin, Ticket, UserCheck, UserRound } from 'lucide-react';
 import logo from '../../assets/logo.svg';
 import ModeSwitch from '../../components/ModeSwitch';
 import Toast from '../../components/admin/Toast';
@@ -12,7 +12,7 @@ const links = [
   { to: '/admin', label: 'แดชบอร์ด', icon: LayoutDashboard, end: true },
   { to: '/admin/trips', label: 'เที่ยวรถ', icon: Bus, end: false },
   { to: '/admin/bookings', label: 'รายการจอง', icon: Ticket, end: false },
-  { to: '/admin/check-in', label: 'เช็กอิน', icon: QrCode, end: false },
+  { to: '/admin/check-in', label: 'เช็กอิน', icon: UserCheck, end: false },
   { to: '/admin/locations', label: 'สถานี', icon: MapPin, end: false },
   { to: '/admin/drivers', label: 'คนขับ', icon: UserRound, end: false },
 ];

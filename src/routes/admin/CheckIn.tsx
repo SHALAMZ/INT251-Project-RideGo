@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useActionData, useNavigation, useSubmit, type ActionFunctionArgs } from 'react-router';
-import { Camera, CameraOff, CircleCheck, CircleX, QrCode, Ticket } from 'lucide-react';
+import { CircleCheck, CircleX, Ticket } from 'lucide-react';
 import { bookingsApi, tripsApi } from '../../api';
 import { ApiError } from '../../api/client';
 import Button from '../../components/Button';
@@ -8,7 +8,6 @@ import Card from '../../components/Card';
 import FormField from '../../components/FormField';
 import { formatSeats } from '../../utils/format';
 import { checkedSeats } from '../../utils/passengers';
-import { useQrScanner } from '../../utils/useQrScanner';
 
 type Result = { ok: boolean; message: string };
 
@@ -22,7 +21,7 @@ export async function checkInAction({ request }: ActionFunctionArgs): Promise<Re
     const remaining = booking.seatNumbers.filter((s) => !checkedSeats(booking).includes(s));
     if (remaining.length === 0) return { ok: false, message: `${booking.id} เช็กอินไปแล้ว` };
     if (trip.status !== 'scheduled') return { ok: false, message: 'เที่ยวรถนี้ปิดการเช็กอินแล้ว หากผู้โดยสารขึ้นรถจริง ให้แก้ไขที่หน้ารายการจอง' };
-    // Scanning the QR checks in every passenger of the booking who has not boarded yet
+    // Checks in every passenger of the booking who has not boarded yet
     await bookingsApi.update(booking.id, { status: 'checked-in', checkedInSeats: booking.seatNumbers });
     return { ok: true, message: `เช็กอินสำเร็จ: ${booking.passengerName} · ที่นั่ง ${formatSeats(remaining)}` };
   } catch (error) {
@@ -38,14 +37,11 @@ export default function CheckIn() {
   const [bookingId, setBookingId] = useState('');
   const [error, setError] = useState('');
 
-  const checkIn = (id: string) => submit({ bookingId: id }, { method: 'post' });
-  const scanner = useQrScanner('qr-reader', checkIn);
-
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!bookingId.trim()) return setError('กรุณากรอกรหัสการจอง');
     setError('');
-    checkIn(bookingId);
+    submit({ bookingId }, { method: 'post' });
   }
 
   return (
@@ -57,27 +53,15 @@ export default function CheckIn() {
           {result.message}
         </p>
       )}
-      <div className="grid gap-5 lg:grid-cols-2">
-        <Card>
-          <h2 className="mb-3 flex items-center gap-2 font-semibold"><QrCode className="size-5 text-blue-600" /> สแกน QR Code</h2>
-          <div id="qr-reader" className="mb-3 aspect-square w-full max-w-sm overflow-hidden rounded-lg bg-slate-900 sm:aspect-video lg:aspect-square" />
-          {scanner.error && <p className="mb-3 text-sm text-red-600">{scanner.error}</p>}
-          {scanner.isScanning ? (
-            <Button variant="outline" onClick={scanner.stop} className="w-full sm:w-auto"><CameraOff className="size-5" /> ปิดกล้อง</Button>
-          ) : (
-            <Button onClick={scanner.start} className="w-full sm:w-auto"><Camera className="size-5" /> เปิดกล้อง</Button>
-          )}
-        </Card>
-        <Card>
-          <h2 className="mb-3 font-semibold">หรือกรอกรหัสการจอง</h2>
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <FormField label="รหัสการจอง" icon={Ticket} error={error}>
-              <input className="input uppercase" value={bookingId} placeholder="BK-1008" onChange={(e) => setBookingId(e.target.value)} />
-            </FormField>
-            <Button type="submit" disabled={isChecking}>{isChecking ? 'กำลังตรวจสอบ...' : 'เช็กอิน'}</Button>
-          </form>
-        </Card>
-      </div>
+      <Card className="w-full max-w-md">
+        <h2 className="mb-3 font-semibold">กรอกรหัสการจอง</h2>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <FormField label="รหัสการจอง" icon={Ticket} error={error}>
+            <input className="input uppercase" value={bookingId} placeholder="BK-1008" onChange={(e) => setBookingId(e.target.value)} />
+          </FormField>
+          <Button type="submit" disabled={isChecking}>{isChecking ? 'กำลังตรวจสอบ...' : 'เช็กอิน'}</Button>
+        </form>
+      </Card>
     </div>
   );
 }

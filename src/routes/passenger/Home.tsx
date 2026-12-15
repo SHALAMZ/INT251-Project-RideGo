@@ -48,7 +48,7 @@ export default function Home() {
     <div className="flex flex-col gap-10">
       <section>
         <h1 className="text-xl font-bold sm:text-2xl">จองตั๋วรถบัสและรถตู้ทั่วไทย</h1>
-        <p className="mt-1 mb-4 text-sm text-slate-500">เลือกเส้นทาง เลือกที่นั่ง และรับ QR สำหรับเช็กอินได้ทันที</p>
+        <p className="mt-1 mb-4 text-sm text-slate-500">เลือกเส้นทาง เลือกที่นั่ง และรับรหัสการจองสำหรับเช็กอินได้ทันที</p>
         <Card className="shadow-sm">
           <SearchForm locations={locations} />
         </Card>

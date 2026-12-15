@@ -15,6 +15,6 @@ export function bookingStatus(booking: Booking, trip: Trip): EffectiveStatus {
 export const canReview = (booking: Booking, trip: Trip) =>
   bookingStatus(booking, trip) === 'completed' && booking.rating === null;
 
-// The QR code is only useful before and during the trip
-export const showQrCode = (booking: Booking, trip: Trip) =>
+// The booking code is only needed for check-in, so show it before and during the trip
+export const showCheckInCode = (booking: Booking, trip: Trip) =>
   ['confirmed', 'checked-in', 'traveling'].includes(bookingStatus(booking, trip));

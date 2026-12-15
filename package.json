@@ -12,9 +12,7 @@
     "reset-db": "node -e \"require('fs').copyFileSync('db.seed.json','db.json')\""
   },
   "dependencies": {
-    "html5-qrcode": "^2.3.8",
     "lucide-react": "^1.87.0",
-    "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^7.18.7"
