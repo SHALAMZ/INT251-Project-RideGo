@@ -69,7 +69,7 @@ export default function RootLayout() {
       <footer className="hidden bg-slate-900 md:block">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-6 text-sm text-slate-400">
           <img src={logoWhite} alt="RideGo" className="h-7 w-auto" />
-          <p>© 2569 RideGo · จองตั๋วรถบัสและรถตู้ทั่วไทย</p>
+          <p>© RideGo | เว็บไซต์จองตั๋วรถโดยสาร</p>
         </div>
       </footer>
 
