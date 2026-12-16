@@ -3,7 +3,7 @@ import { Star } from 'lucide-react';
 interface StarRatingProps {
   value: number;
   size?: number;
-  onChange?: (value: number) => void; // when given, stars become clickable
+  onChange?: (value: number) => void; // ถ้ากำหนดไว้ จะกดเลือกคะแนนดาวได้
 }
 
 export default function StarRating({ value, size = 16, onChange }: StarRatingProps) {

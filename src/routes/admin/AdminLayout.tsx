@@ -33,17 +33,17 @@ export default function AdminLayout() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   useDismiss(menuRef, isMenuOpen, () => setIsMenuOpen(false));
-  // Success message of the last dialog action (errors are shown inside the dialog)
+  // ข้อความเมื่อ action ล่าสุดสำเร็จ ส่วน error จะแสดงใน dialog
   const result = useFetcher<Notice>({ key: ADMIN_FETCHER_KEY }).data;
 
-  // The page shown on the mobile menu button
+  // หน้าที่แสดงอยู่บนปุ่มเมนูสำหรับมือถือ
   const current = links.find((l) => (l.end ? pathname === l.to : pathname.startsWith(l.to))) ?? links[0];
   const CurrentIcon = current.icon;
 
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
-        {/* Row 1: logo + mode switch */}
+        {/* แถวแรก: โลโก้และปุ่มสลับโหมด */}
         <div className="flex h-16 items-center justify-between gap-4 border-b border-slate-200 px-4 lg:px-8">
           <Link to="/admin" className="shrink-0">
             <img src={logo} alt="RideGo" className="h-8 w-auto" />
@@ -51,7 +51,7 @@ export default function AdminLayout() {
           <ModeSwitch isAdmin />
         </div>
 
-        {/* Row 2 on desktop: horizontal menu */}
+        {/* แถวที่สองบนจอใหญ่: เมนูแนวนอน */}
         <nav className="hidden gap-1 px-2 md:flex lg:px-6">
           {links.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className={tabClass}>
@@ -60,7 +60,7 @@ export default function AdminLayout() {
           ))}
         </nav>
 
-        {/* Row 2 on mobile: dropdown showing the current page */}
+        {/* แถวที่สองบนมือถือ: Dropdown แสดงหน้าปัจจุบัน */}
         <div ref={menuRef} className="relative px-4 py-2 md:hidden">
           <button
             type="button"

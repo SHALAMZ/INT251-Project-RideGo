@@ -8,15 +8,14 @@ export interface ConfirmDialogProps {
   title: string;
   description?: string;
   confirmLabel: string;
-  danger?: boolean; // red confirm button for destructive actions
-  busy?: boolean; // request in progress: buttons are disabled
-  error?: string; // shown inside the dialog when the request fails
+  danger?: boolean; // ใช้ปุ่มยืนยันสีแดงกับรายการที่มีผลกระทบ เช่น การลบ
+  busy?: boolean; // กำลังส่งคำขอ ปุ่มจะกดไม่ได้
+  error?: string; // แสดงใน dialog เมื่อคำขอไม่สำเร็จ
   onConfirm: () => void;
   onCancel: () => void;
-  children?: ReactNode; // optional extra content, e.g. a passenger list
+  children?: ReactNode; // เนื้อหาเพิ่มเติม เช่น รายชื่อผู้โดยสาร
 }
 
-// Replaces the browser's confirm() with a styled dialog
 export default function ConfirmDialog({ icon: Icon, title, description, confirmLabel, danger = false, busy = false, error, onConfirm, onCancel, children }: ConfirmDialogProps) {
   return (
     <Modal onClose={onCancel}>

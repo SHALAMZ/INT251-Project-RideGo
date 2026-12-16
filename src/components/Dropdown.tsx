@@ -5,7 +5,7 @@ import { useDismiss } from '../utils/useDismiss';
 export interface DropdownOption {
   value: string;
   label: string;
-  group?: string; // e.g. province: shown as a heading above its options
+  group?: string; // เช่น ชื่อจังหวัด ใช้แสดงเป็นหัวข้อเหนือตัวเลือก
 }
 
 interface DropdownProps {
@@ -13,21 +13,21 @@ interface DropdownProps {
   value: string;
   options: DropdownOption[];
   onChange: (value: string) => void;
-  name?: string; // when set, the value is sent with a React Router <Form> through a hidden input
+  name?: string; // ถ้ากำหนดไว้ จะส่งค่าผ่าน hidden input ใน React Router <Form>
   placeholder?: string;
   icon?: LucideIcon;
   error?: string;
-  searchable?: boolean; // adds a search box for long lists (stations)
-  grid?: boolean; // shows options as small chips (seat numbers)
+  searchable?: boolean; // เพิ่มช่องค้นหา เหมาะกับรายการยาว ๆ เช่น สถานี
+  grid?: boolean; // แสดงตัวเลือกเป็นช่องเล็ก ๆ เช่น หมายเลขที่นั่ง
 }
 
-// The one custom dropdown used everywhere instead of native <select>
+// ใช้ Dropdown แบบกำหนดเองแทน <select> เดิม ให้หน้าตาเหมือนกันทั้งเว็บ
 export default function Dropdown({
   label, value, options, onChange, name, placeholder = 'กรุณาเลือก', icon: Icon, error, searchable = false, grid = false,
 }: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [active, setActive] = useState(0); // option highlighted by the keyboard
+  const [active, setActive] = useState(0); // ตัวเลือกที่ไฮไลต์อยู่ตอนกดปุ่มลูกศร
   const [dropUp, setDropUp] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -40,13 +40,13 @@ export default function Dropdown({
   const shown = options.filter((o) => `${o.group ?? ''} ${o.label}`.toLowerCase().includes(text));
   const selected = options.find((o) => o.value === value);
 
-  // Keep the highlighted option visible while moving with the arrow keys
+  // เลื่อนให้เห็นตัวเลือกที่ไฮไลต์อยู่ขณะใช้ปุ่มลูกศร
   useEffect(() => {
     listRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' });
   }, [active, isOpen]);
 
   function open() {
-    // Open upwards when there is not enough room below the button
+    // เปิดรายการขึ้นด้านบนถ้าพื้นที่ใต้ปุ่มไม่พอ
     const rect = buttonRef.current?.getBoundingClientRect();
     const spaceBelow = rect ? window.innerHeight - rect.bottom : 999;
     setDropUp(!!rect && spaceBelow < 300 && rect.top > spaceBelow);

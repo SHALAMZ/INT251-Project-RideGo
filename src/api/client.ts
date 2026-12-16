@@ -19,7 +19,6 @@ export async function request<T>(path: string, options: RequestInit = {}): Promi
   return res.json() as Promise<T>;
 }
 
-// Builds the same 5 REST functions for any json-server resource
 export function createResource<T extends { id: string }>(name: string) {
   return {
     list: () => request<T[]>(`/${name}`),

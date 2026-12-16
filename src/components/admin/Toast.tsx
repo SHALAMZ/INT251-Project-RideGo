@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { CircleAlert, CircleCheck, X } from 'lucide-react';
 import type { Notice } from '../../types';
 
-// Shows an action result for a few seconds. A new notice object shows it again.
+// แสดงผลลัพธ์ของ action สักครู่ และจะแสดงใหม่เมื่อได้รับ notice ตัวใหม่
 export default function Toast({ notice }: { notice?: Notice | null }) {
   const [hidden, setHidden] = useState(false);
 

@@ -16,14 +16,14 @@
   }
 }
 
-/* One shared style for every text input and select */
+/* ใช้สไตล์เดียวกันกับช่องกรอกข้อความและ select ทุกจุด */
 @layer components {
   .input {
     @apply h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-base outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20;
   }
 }
 
-/* Admin tables become stacked cards below 1024px. Each cell shows its data-label as a caption. */
+/* หน้าจอแคบกว่า 1024px จะแสดงตารางผู้ดูแลเป็นการ์ด โดยใช้ data-label เป็นหัวข้อของแต่ละช่อง */
 @layer components {
   @media (width < 64rem) {
     .table-cards thead {

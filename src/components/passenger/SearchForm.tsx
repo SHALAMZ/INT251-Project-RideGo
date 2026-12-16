@@ -9,7 +9,7 @@ import FormField from '../FormField';
 
 interface SearchFormProps {
   locations: Location[];
-  params?: URLSearchParams; // current filters, used as starting values
+  params?: URLSearchParams; // ตัวกรองปัจจุบัน ใช้เป็นค่าเริ่มต้นของฟอร์ม
 }
 
 const PASSENGER_OPTIONS = Array.from({ length: 10 }, (_, i) => ({ value: String(i + 1), label: `${i + 1} คน` }));
@@ -20,14 +20,14 @@ const TIME_OPTIONS = [
   { value: 'evening', label: 'เย็น (หลัง 18:00)' },
 ];
 
-// A GET form: submitting it puts the filters in the /trips URL query string
+// ส่งฟอร์มแบบ GET เพื่อเก็บตัวกรองไว้ใน query string ของ URL /trips
 export default function SearchForm({ locations, params = new URLSearchParams() }: SearchFormProps) {
   const [from, setFrom] = useState(params.get('from') ?? '');
   const [to, setTo] = useState(params.get('to') ?? '');
   const [passengers, setPassengers] = useState(params.get('passengers') ?? '1');
   const [time, setTime] = useState(params.get('time') ?? '');
 
-  // "Any station" first, and hide the station already chosen in the other field
+  // แสดง "ทุกสถานี" ไว้ก่อน และซ่อนสถานีที่เลือกในอีกช่อง
   const stations = (excludeId: string) => [
     { value: '', label: 'ทุกสถานี' },
     ...locationOptions(locations).filter((o) => o.value !== excludeId),

@@ -20,7 +20,7 @@ export interface Trip {
   destinationId: string;
   driverId: string;
   vehicleType: VehicleType;
-  departureTime: string; // "2026-12-10T08:00"
+  departureTime: string; // เวลาออกเดินทาง
   arrivalTime: string;
   price: number;
   capacity: number;
@@ -35,7 +35,7 @@ export interface Booking {
   seatNumbers: number[];
   totalPrice: number;
   status: BookingStatus;
-  checkedInSeats?: number[]; // seats whose passengers have boarded (older records may not have it)
+  checkedInSeats?: number[]; // ที่นั่งที่ Check-in แล้ว
   rating: number | null;
   review: string;
 }
@@ -52,7 +52,7 @@ export interface AppData {
   bookings: Booking[];
 }
 
-// A trip joined with its related data, ready to display
+// ข้อมูลเที่ยวรถที่รวมข้อมูลสถานี คนขับ และที่นั่งแล้ว
 export interface TripView extends Trip {
   origin: Location;
   destination: Location;
@@ -62,7 +62,7 @@ export interface TripView extends Trip {
   seatsLeft: number;
 }
 
-// Result returned by admin route actions, shown in a Toast
+// ข้อมูลผลลัพธ์จาก Action ที่ใช้แสดง Toast
 export interface Notice {
   ok: boolean;
   message: string;

@@ -5,7 +5,7 @@ import type { Trip, TripStatus, VehicleType } from '../../types';
 import { newId } from '../../utils/format';
 import { ArrowLeft } from 'lucide-react';
 
-// Used by both /admin/trips/new and /admin/trips/:id/edit
+// ใช้ร่วมกันทั้งหน้าเพิ่มเที่ยวรถและหน้าแก้ไขเที่ยวรถ
 export async function tripEditorLoader({ params }: LoaderFunctionArgs) {
   const [locations, drivers, trip] = await Promise.all([
     locationsApi.list(),
@@ -15,6 +15,7 @@ export async function tripEditorLoader({ params }: LoaderFunctionArgs) {
   return { locations, drivers, trip };
 }
 
+// รับข้อมูลจากฟอร์มเพื่อเพิ่มหรือแก้ไขเที่ยวรถ
 export async function tripEditorAction({ request, params }: ActionFunctionArgs) {
   const form = await request.formData();
   const trip: Trip = {
@@ -29,13 +30,16 @@ export async function tripEditorAction({ request, params }: ActionFunctionArgs) 
     capacity: Number(form.get('capacity')),
     status: form.get('status') as TripStatus,
   };
+
   if (params.id) await tripsApi.update(params.id, trip);
   else await tripsApi.create(trip);
+
   return redirect('/admin/trips');
 }
 
 export default function TripEditor() {
   const { locations, drivers, trip } = useLoaderData<typeof tripEditorLoader>();
+
   return (
     <>
       <Link to="/admin/trips" className="flex items-center gap-1 text-sm text-blue-600"><ArrowLeft className="size-4" /> กลับไปหน้าเที่ยวรถ</Link>

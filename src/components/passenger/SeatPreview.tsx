@@ -12,8 +12,8 @@ interface SeatPreviewProps {
 const AISLE = 0;
 const DRIVER = -1;
 
-// Builds the seat plan, front of the vehicle first. Thai vehicles have the driver on the right.
-// Van: 3 seats per row. Bus: 2 + aisle + 2 per row.
+// จัดผังที่นั่งโดยเริ่มจากหน้ารถ ซึ่งรถในไทยวางคนขับไว้ด้านขวา
+// รถตู้มี 3 ที่นั่งต่อแถว ส่วนรถบัสมี 2 ที่นั่ง เว้นทางเดิน แล้วอีก 2 ที่นั่ง
 function buildRows(vehicleType: VehicleType, capacity: number): number[][] {
   const seats = Array.from({ length: capacity }, (_, i) => i + 1);
   const rows: number[][] = [];
@@ -42,7 +42,7 @@ const LEGEND = [
   { label: 'ที่นั่งที่เลือก', color: 'border-blue-600 bg-blue-600' },
 ];
 
-// Display only: shows where each seat number is. Seats are chosen in the dropdowns.
+// ใช้แสดงตำแหน่งหมายเลขที่นั่งเท่านั้น การเลือกที่นั่งทำใน Dropdown
 export default function SeatPreview({ vehicleType, capacity, bookedSeats, selectedSeats }: SeatPreviewProps) {
   const rows = buildRows(vehicleType, capacity);
   const columns = vehicleType === 'Van' ? 'grid-cols-3' : 'grid-cols-[1fr_1fr_0.6fr_1fr_1fr]';
@@ -62,7 +62,7 @@ export default function SeatPreview({ vehicleType, capacity, bookedSeats, select
                 ) : seat === AISLE ? (
                   <span key={c} />
                 ) : (
-                  // Seat shape: rounded back with a small headrest bar
+                  // วาดเบาะเป็นทรงโค้ง พร้อมแถบเล็ก ๆ แทนพนักพิงศีรษะ
                   <span
                     key={c}
                     className={`flex aspect-square flex-col items-center justify-center rounded-t-xl rounded-b-md border-2 text-xs font-semibold ${seatClass(seat, bookedSeats, selectedSeats)}`}

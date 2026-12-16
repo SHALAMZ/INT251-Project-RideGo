@@ -1,4 +1,4 @@
-// Labels for both trip statuses and effective booking statuses (see utils/bookingStatus.ts)
+// ข้อความสถานะเที่ยวรถและสถานะ booking ที่คำนวณแล้ว (ดู utils/bookingStatus.ts)
 const STATUS: Record<string, { label: string; color: string }> = {
   scheduled: { label: 'เปิดจอง', color: 'bg-blue-50 text-blue-700' },
   confirmed: { label: 'ยืนยันแล้ว', color: 'bg-blue-50 text-blue-700' },

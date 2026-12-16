@@ -4,7 +4,7 @@ import type { LucideIcon } from 'lucide-react';
 interface FormFieldProps {
   label: string;
   error?: string;
-  icon?: LucideIcon; // shown inside the input on the left
+  icon?: LucideIcon; // แสดงไอคอนด้านซ้ายในช่องกรอกข้อมูล
   children: ReactNode;
 }
 

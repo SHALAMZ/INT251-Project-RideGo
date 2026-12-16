@@ -25,7 +25,6 @@ export async function adminTripsLoader() {
   return { trips, bookings: data.bookings.filter((b) => b.status !== 'cancelled') };
 }
 
-// One action handles every button; "intent" tells which one was clicked
 export async function adminTripsAction({ request }: ActionFunctionArgs) {
   const form = await request.formData();
   const id = String(form.get('id'));
@@ -42,18 +41,17 @@ export async function adminTripsAction({ request }: ActionFunctionArgs) {
       await tripsApi.update(id, { status: 'completed' });
       return success('บันทึกจบเที่ยวเรียบร้อยแล้ว');
     }
-    const error = await manualCheckIn(id); // intent "check-in": id is a booking id here
+    const error = await manualCheckIn(id); 
     return error ? failure(error) : success('เช็กอินผู้โดยสารเรียบร้อยแล้ว');
   } catch {
     return failure(SERVER_ERROR);
   }
 }
 
-// Shows who checked in before the admin completes a trip. Absent passengers are NOT checked in automatically.
+// แสดงสถานะการเช็กอินของผู้โดยสารก่อนจบเที่ยว
 function CompleteTripDialog({ trip, bookings, onClose }: { trip: TripView; bookings: Booking[]; onClose: () => void }) {
-  const { send, busy, error } = useActionFetcher(onClose); // the dialog closes only after success
-  // Counted per passenger (seat), not per booking
-  const passengers = bookings.flatMap(passengersOf);
+  const { send, busy, error } = useActionFetcher(onClose); 
+  const passengers = bookings.flatMap(passengersOf);   // รวมผู้โดยสารจากทุก Booking
   const checkedInCount = passengers.filter((p) => p.checkedIn).length;
   const selection = usePassengerSelection(passengers);
 
@@ -100,7 +98,7 @@ function CompleteTripDialog({ trip, bookings, onClose }: { trip: TripView; booki
 
 export default function AdminTrips() {
   const { trips, bookings } = useLoaderData<typeof adminTripsLoader>();
-  const [completingId, setCompletingId] = useState(''); // trip shown in the completion dialog
+  const [completingId, setCompletingId] = useState('');  // ปิด Dialog เมื่อทำรายการสำเร็จ
   const completing = trips.find((t) => t.id === completingId);
   return (
     <div className="flex flex-col gap-5">

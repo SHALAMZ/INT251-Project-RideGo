@@ -9,7 +9,7 @@ const VARIANTS: Record<Variant, string> = {
   destructive: 'bg-red-600 text-white hover:bg-red-700',
 };
 
-// Also used to style <Link> elements as buttons
+// ใช้กำหนดสไตล์ให้ <Link> ที่หน้าตาเหมือนปุ่มด้วย
 export const buttonClass = (variant: Variant = 'primary', small = false) =>
   `inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 disabled:cursor-not-allowed disabled:opacity-50 ${
     small ? 'h-9 px-3 text-sm' : 'h-11 px-5'

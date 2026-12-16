@@ -6,21 +6,20 @@ import { useActionFetcher } from '../../utils/useActionFetcher';
 type DialogText = Omit<ConfirmDialogProps, 'onConfirm' | 'onCancel' | 'children' | 'busy' | 'error'>;
 
 interface ConfirmButtonProps extends DialogText {
-  intent: string; // sent to the route action together with id
+  intent: string; 
   id: string;
   variant?: Variant;
   ariaLabel?: string;
-  children: ReactNode; // button content
+  children: ReactNode; 
 }
 
-// A small button that asks first. The request is sent only when the admin confirms,
-// and the dialog stays open (showing any error) until the action succeeds.
+// ปุ่มนี้จะแสดง dialog ให้ยืนยันก่อนส่งคำขอ และจะค้างไว้พร้อมแสดง error จนกว่า action จะสำเร็จ
 export default function ConfirmButton({ intent, id, variant = 'outline', ariaLabel, children, ...dialog }: ConfirmButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
   const { send, busy, error, clearError } = useActionFetcher(() => setIsOpen(false));
 
   function close() {
-    if (busy) return; // wait for the response
+    if (busy) return; // รอให้คำขอตอบกลับก่อน
     clearError();
     setIsOpen(false);
   }

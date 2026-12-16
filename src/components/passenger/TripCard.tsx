@@ -11,7 +11,7 @@ import VehicleBadge from '../VehicleBadge';
 
 interface TripCardProps {
   trip: TripView;
-  passengers?: number; // carried to the booking page
+  passengers?: number; // ส่งต่อจำนวนผู้โดยสารไปยังหน้าจอง
 }
 
 export default function TripCard({ trip, passengers }: TripCardProps) {

@@ -26,7 +26,7 @@ const PassengerContext = createContext<{ state: State; dispatch: Dispatch<Action
 export function PassengerProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, undefined, loadSession);
 
-  // Keep the session after a page refresh
+  // เก็บ session ไว้แม้รีเฟรชหน้า
   useEffect(() => {
     if (state.passenger) localStorage.setItem('ridego-passenger', JSON.stringify(state.passenger));
     else localStorage.removeItem('ridego-passenger');

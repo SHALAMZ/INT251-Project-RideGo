@@ -6,7 +6,7 @@ import { useCompletedTrip } from '../../utils/useCompletedTrip';
 import Button from '../Button';
 import Modal from '../Modal';
 
-// Pops up once when the passenger's checked-in trip is marked completed
+// แสดงขึ้นครั้งเดียวเมื่อเที่ยวรถที่ผู้โดยสารเช็กอินไว้เสร็จสิ้น
 export default function CompletionModal() {
   const { passenger } = usePassenger().state;
   const { booking, markSeen } = useCompletedTrip(passenger?.phone);

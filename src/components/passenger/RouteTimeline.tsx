@@ -1,7 +1,7 @@
 import type { TripView } from '../../types';
 import { formatDuration, formatTime } from '../../utils/format';
 
-// Departure on the left, dashed route line in the middle, arrival on the right
+// แสดงเวลาออกเดินทางทางซ้าย เส้นทางตรงกลาง และเวลาถึงทางขวา
 export default function RouteTimeline({ trip }: { trip: TripView }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_minmax(72px,1.3fr)_minmax(0,1fr)] items-center gap-2 sm:gap-4">

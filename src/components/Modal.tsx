@@ -5,12 +5,12 @@ interface ModalProps {
   children: ReactNode;
 }
 
-// Dark overlay + centered panel (a bottom sheet on small screens). Escape closes it.
+// แสดงพื้นหลังมืดกับกล่องกลางจอ (เป็นแผงด้านล่างบนจอเล็ก) และปิดได้ด้วยปุ่ม Escape
 export default function Modal({ onClose, children }: ModalProps) {
   const panelRef = useRef<HTMLDivElement>(null);
-  const previousFocus = useRef(document.activeElement); // element to focus again after closing
+  const previousFocus = useRef(document.activeElement); // คืนโฟกัสให้จุดเดิมหลังปิด dialog
 
-  // Move focus into the dialog, and give it back when the dialog closes
+  // ย้ายโฟกัสเข้า dialog และคืนโฟกัสให้จุดเดิมเมื่อปิด
   useEffect(() => {
     if (!panelRef.current?.contains(document.activeElement)) panelRef.current?.focus();
     const previous = previousFocus.current;
@@ -25,7 +25,7 @@ export default function Modal({ onClose, children }: ModalProps) {
       onClick={onClose}
       onKeyDown={(e) => {
         if (e.key !== 'Escape') return;
-        e.stopPropagation(); // only the top dialog closes
+        e.stopPropagation(); // ปิดเฉพาะ dialog ชั้นบนสุด
         onClose();
       }}
       role="dialog"
@@ -35,7 +35,7 @@ export default function Modal({ onClose, children }: ModalProps) {
         ref={panelRef}
         tabIndex={-1}
         className="w-full max-w-md rounded-t-2xl bg-white p-6 pb-8 shadow-xl outline-none sm:rounded-2xl sm:pb-6"
-        onClick={(e) => e.stopPropagation()} // clicks inside the panel do not close it
+        onClick={(e) => e.stopPropagation()} // คลิกในกล่องแล้วไม่ให้ปิด dialog
       >
         {children}
       </div>

@@ -7,7 +7,7 @@ interface VehicleBadgeProps {
   small?: boolean;
 }
 
-// Blue tile with a bus or van icon
+// กล่องสีฟ้าพร้อมไอคอนรถบัสหรือรถตู้
 export default function VehicleBadge({ type, small = false }: VehicleBadgeProps) {
   const Icon = type === 'Bus' ? Bus : Van;
   return (

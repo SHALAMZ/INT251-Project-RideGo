@@ -7,7 +7,7 @@ import { formatSeat } from '../../utils/format';
 import type { PassengerSelection, SeatPassenger } from '../../utils/passengers';
 import { useActionFetcher } from '../../utils/useActionFetcher';
 
-// One passenger line: checkbox, name or number, seat and check-in status
+// แสดงผู้โดยสารหนึ่งคน พร้อมช่องเลือก ชื่อหรือเบอร์ ที่นั่ง และสถานะเช็กอิน
 export function PassengerRow({ passenger: p, selection }: { passenger: SeatPassenger; selection: PassengerSelection }) {
   return (
     <label className={`flex items-center gap-2 py-1 text-sm ${p.checkedIn ? 'text-slate-400' : 'cursor-pointer'}`}>
@@ -26,7 +26,7 @@ export function PassengerRow({ passenger: p, selection }: { passenger: SeatPasse
   );
 }
 
-// Toolbar ("เลือกทั้งหมด", count, button) + one confirmation for all selected passengers
+// แถบเลือกทั้งหมด แสดงจำนวนที่เลือก และปุ่มยืนยันเช็กอินพร้อมกัน
 export default function BulkCheckIn({ selection }: { selection: PassengerSelection }) {
   const [isOpen, setIsOpen] = useState(false);
   const { send, busy, error, clearError } = useActionFetcher(() => setIsOpen(false));
