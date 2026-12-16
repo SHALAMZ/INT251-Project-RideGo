@@ -2,79 +2,85 @@
 
 INT251 Frontend Development
 
-## วิธีรัน
+## Getting Started
 
-```
+```bash
 npm install
-npm run server     # เปิด json-server ที่พอร์ต 3001 (เทอร์มินัลที่ 1)
-npm run dev        # เปิดเว็บที่พอร์ต 5173 (เทอร์มินัลที่ 2)
-npm run build      # ตรวจ type และ build
-npm run reset-db   # รีเซ็ตข้อมูลกลับเป็นค่าเริ่มต้น (ทำก่อนสาธิตทุกครั้ง)
+npm run server     # Start json-server on port 3001 (Terminal 1)
+npm run dev        # Start the web app on port 5173 (Terminal 2)
+npm run build      # Run type checking and build the project
+npm run reset-db   # Reset the database to its initial state (run before each demo)
 ```
 
-ครั้งแรกที่รัน `npm run server` ระบบจะสร้าง `db.json` จาก `db.seed.json` ให้เอง
+On the first run of `npm run server`, the system automatically creates `db.json` from `db.seed.json` if it does not already exist.
 
-## ลองใช้ยังไง
+## Demo Guide
 
-- ดูตั๋วของฉัน: ใช้เบอร์ 0812345678
-- เช็กอิน: ใช้รหัสจอง BK-1008
-- ให้คะแนนคนขับ: BK-1004 (เบอร์ 0957778899) หรือ BK-1007 (เบอร์ 0812345678)
-- BK-1017 เป็นการจองที่ถูกยกเลิก, trip-13 ที่นั่งเต็ม, trip-14 เป็นเที่ยวที่ถูกยกเลิก
+Use the following sample data to test the application:
 
-เว็บมี 2 โหมดคือผู้โดยสารกับผู้ดูแล สลับได้ที่มุมขวาบน ยังไม่มีระบบล็อกอินจริง
+- **My Tickets:** Use phone number `0812345678`
+- **Check-in:** Use booking code `BK-1008`
+- **Rate a Driver:** Use `BK-1004` (phone: `0957778899`) or `BK-1007` (phone: `0812345678`)
+- **BK-1017:** A cancelled booking
+- **trip-13:** A fully booked trip
+- **trip-14:** A cancelled trip
 
-## ฟีเจอร์
+The application has two modes: Passenger and Admin. You can switch between them using the toggle in the top-right corner. There is currently no actual authentication system.
 
-ฝั่งผู้โดยสาร
-- ค้นหาเที่ยวรถ กรองตามต้นทาง ปลายทาง วันที่ เวลา และจำนวนผู้โดยสาร
-- ดูรายละเอียดเที่ยว โปรไฟล์คนขับ และผังที่นั่ง สีของที่นั่งเปลี่ยนตามจำนวนที่ว่าง
-- จองตั๋วโดยเลือกที่นั่งได้หลายที่ (ที่นั่งที่ถูกเลือกแล้วจะไม่โผล่ในช่องอื่น)
-- ดูตั๋วของฉันตามเบอร์โทร ตั๋วที่ใช้ได้จะแสดงรหัสการจองไว้แจ้งตอนเช็กอิน
-- ให้คะแนนคนขับได้ 1 ครั้งต่อการจอง หลังเดินทางเสร็จ
+## Features
 
-ฝั่งผู้ดูแล
-- แดชบอร์ดสรุปภาพรวม
-- เพิ่ม แก้ไข ลบ และจบเที่ยวรถ
-- จัดการสถานีและคนขับ
-- ดูรายการจองทั้งหมด ค้นหา เช็กอินแทน และยกเลิกการจอง
-- พิมพ์รหัสการจองเพื่อเช็กอิน
+### Passenger
 
-สถานะการจอง (ยืนยันแล้ว, เช็กอินแล้ว, กำลังเดินทาง, เดินทางเสร็จสิ้น, ไม่ได้เข้าร่วมเดินทาง, ยกเลิกแล้ว) ไม่ได้เก็บในฐานข้อมูล แต่คำนวณจากข้อมูลจริงใน `utils/bookingStatus.ts` ที่นั่งว่างและคะแนนเฉลี่ยของคนขับก็คำนวณแบบเดียวกัน
+- Search for trips and filter by origin, destination, date, time, and number of passengers.
+- View trip details, driver profiles, and seat layouts. Seat colors indicate seat availability.
+- Book tickets by selecting multiple seats. Once a seat is selected, it will no longer appear as an available option in other seat selections.
+- View tickets using a phone number. Valid tickets display a booking code to present during check-in.
+- Rate drivers once per booking after the trip is completed.
 
-## เส้นทาง (Routes)
+### Admin
 
-| Path | หน้า |
-| --- | --- |
-| `/` | หน้าแรก ฟอร์มค้นหาและเที่ยวรถแนะนำ |
-| `/trips` | รายการเที่ยวรถ กรองด้วย query เช่น `?from=&to=&date=&time=&passengers=&type=` |
-| `/trips/:id` | รายละเอียดเที่ยวรถและฟอร์มจอง |
-| `/tickets` | ตั๋วของฉัน |
-| `/tickets/:id` | รายละเอียดตั๋วและรหัสการจอง |
-| `/tickets/:id/review` | ให้คะแนนคนขับ |
-| `/admin` | แดชบอร์ด |
-| `/admin/trips` | จัดการเที่ยวรถ |
-| `/admin/trips/new`, `/admin/trips/:id/edit` | ฟอร์มเพิ่มและแก้ไขเที่ยวรถ (ใช้ฟอร์มเดียวกัน) |
-| `/admin/locations`, `/admin/drivers` | จัดการสถานีและคนขับ |
-| `/admin/bookings` | รายการจองทั้งหมด |
-| `/admin/check-in` | เช็กอินด้วยรหัสการจอง |
-| `*` | หน้า 404 |
+- View an overview dashboard with key statistics.
+- Create, edit, delete, and complete trips.
+- Manage locations and drivers.
+- View all bookings, search bookings, check in passengers on their behalf, and cancel bookings.
+- Check in passengers by entering their booking codes.
 
-## โครงสร้างโปรเจกต์
+Booking statuses (Confirmed, Checked In, Traveling, Completed, No-show, and Cancelled) are not stored directly in the database. Instead, they are calculated from the actual data in `utils/bookingStatus.ts`. Available seats and drivers' average ratings are calculated in the same way.
 
-```
-db.seed.json         ข้อมูล
+## Routes
+
+| Path | Page |
+|---|---|
+| `/` | Home page with a search form and recommended trips |
+| `/trips` | Trip listing with query-based filters, such as `?from=&to=&date=&time=&passengers=&type=` |
+| `/trips/:id` | Trip details and booking form |
+| `/tickets` | My Tickets |
+| `/tickets/:id` | Ticket details and booking code |
+| `/tickets/:id/review` | Driver rating page |
+| `/admin` | Admin dashboard |
+| `/admin/trips` | Trip management |
+| `/admin/trips/new`, `/admin/trips/:id/edit` | Create and edit trip forms (both use the same form component) |
+| `/admin/locations`, `/admin/drivers` | Location and driver management |
+| `/admin/bookings` | All bookings |
+| `/admin/check-in` | Check-in using a booking code |
+| `*` | 404 Not Found page |
+
+## Project Structure
+
+```text
+db.seed.json         Initial data
 src/
-  api/               ฟังก์ชันเรียก json-server
+  api/               Functions for communicating with json-server
   components/
-    shared/          คอมโพเนนต์ที่ใช้ทั้งสองฝั่ง (11 ไฟล์)
-    passenger/       คอมโพเนนต์ฝั่งผู้โดยสาร (6 ไฟล์)
-    admin/           คอมโพเนนต์ฝั่งผู้ดูแล (6 ไฟล์)
-  context/           PassengerContext (useReducer) เก็บผู้โดยสารปัจจุบัน
+    shared/          Components shared by both passenger and admin sides (11 files)
+    passenger/       Passenger-side components (6 files)
+    admin/           Admin-side components (6 files)
+  context/           PassengerContext (useReducer) for managing the current passenger
   routes/
-    passenger/       หน้าฝั่งผู้โดยสาร พร้อม loader/action ของตัวเอง
-    admin/           หน้าฝั่งผู้ดูแล
-  types/             TypeScript types
-  utils/             ฟังก์ชันคำนวณและ custom hooks
-  router.tsx         กำหนดเส้นทางทั้งหมด
-  main.tsx           จุดเริ่มต้นของแอป
+    passenger/       Passenger pages with their own loaders and actions
+    admin/           Admin pages
+  types/             TypeScript type definitions
+  utils/             Utility functions and custom hooks
+  router.tsx         Application route configuration
+  main.tsx           Application entry point
 ```
